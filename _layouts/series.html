@@ -1,0 +1,61 @@
+---
+layout: default
+---
+
+{% include lang.html %}
+
+{% include series-data.html id=page.slug %}
+
+{% comment %} Offer a place to start only when the first part is out. {% endcomment %}
+{% assign series_first = series_parts | first %}
+
+<div class="listing series-page">
+  <header class="listing-header">
+    <p class="series-kicker">
+      <i class="fas fa-layer-group" aria-hidden="true"></i>Series &middot; {{ series_count_text }}
+      {%- if series_live < series_count %} &middot; {{ series_live }} published{% endif %}
+    </p>
+    <h1 class="listing-title">{{ page.title }}</h1>
+    <div class="listing-subtitle series-intro">{{ content }}</div>
+
+    {% if series_first.url or page.links %}
+      <div class="series-actions">
+        {% if series_first.url %}
+          <a class="series-cta" href="{{ series_first.url | relative_url }}">
+            Start with Part {{ series_first.series_part }}
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        {% endif %}
+        {% for link in page.links %}
+          <a class="series-link" href="{{ link.url }}" target="_blank" rel="noopener">
+            {% if link.icon %}<i class="{{ link.icon }}" aria-hidden="true"></i>{% endif %}
+            {{ link.title }}
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </header>
+
+  <div id="post-list" class="flex-grow-1 px-xl-1">
+    {% for series_item in series_parts %}
+      {% if series_item.url %}
+        {% assign post = series_item %}
+        {% include post-card.html series_page=true series_start=forloop.first %}
+      {% else %}
+        <article class="card series-planned">
+          <span class="series-num">{{ series_item.series_part }}</span>
+          <div>
+            <div class="card-series">
+              Part {{ series_item.series_part }} of {{ series_count }}
+              <span class="card-series-pos">Coming soon</span>
+            </div>
+            <h2 class="card-title">{{ series_item.title | smartify }}</h2>
+            {% if series_item.blurb %}
+              <p>{{ series_item.blurb | smartify }}</p>
+            {% endif %}
+          </div>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>

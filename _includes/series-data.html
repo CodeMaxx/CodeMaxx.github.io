@@ -1,0 +1,38 @@
+{%- comment -%}
+  Loads one series into the caller's scope.
+
+  Arguments:
+    id: the series' file name in _series/ (the `series` value of its posts).
+
+  Sets:
+    series_doc         the _series document, or nil when there is none
+    series_parts       every part in order: the posts in the series, plus the
+                       planned entries from the series file that no post has
+                       replaced yet. A planned entry has no url.
+    series_count       how many parts that is
+    series_live        how many of them are published
+    series_count_text  the count in words, "5 parts"
+{%- endcomment -%}
+
+{%- assign series_doc = site.series | where: 'slug', include.id | first -%}
+{%- assign series_parts = '' | split: '' -%}
+{%- assign series_live = 0 -%}
+
+{%- if series_doc -%}
+  {%- assign series_parts = site.posts | where: 'series', include.id -%}
+  {%- assign series_live = series_parts | size -%}
+
+  {%- for series_plan in series_doc.planned -%}
+    {%- assign series_taken = series_parts | where: 'series_part', series_plan.series_part | size -%}
+    {%- if series_taken == 0 -%}
+      {%- assign series_parts = series_parts | push: series_plan -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- assign series_parts = series_parts | sort: 'series_part' -%}
+{%- endif -%}
+
+{%- assign series_count = series_parts | size -%}
+{%- capture series_count_text -%}
+  {{- series_count }} part{% unless series_count == 1 %}s{% endunless -%}
+{%- endcapture -%}

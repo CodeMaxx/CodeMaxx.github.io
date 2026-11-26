@@ -100,6 +100,7 @@ refactor: true
           </a>
 
           <div class="feature-body">
+            {% include series-label.html post=post %}
             <h3 class="feature-title">
               <a href="{{ href }}" {% if post.redirect_to %}target="_blank" rel="noopener noreferrer"{% endif %}>
                 {{ post.title }}

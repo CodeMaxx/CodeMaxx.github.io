@@ -1,0 +1,105 @@
+{%- comment -%}
+  The end-of-post slot. A post in a series gets a card for the next published
+  part, or for the series page when nothing later is out yet. Every other post
+  gets the usual related posts.
+{%- endcomment -%}
+
+{%- include series-data.html id=page.series -%}
+
+{%- if series_doc -%}
+  {%- comment -%}
+    Walk the parts in order: the last published part before this post is the
+    previous one, the first published part after it is the next one, and the
+    planned parts in between are the ones still being written.
+  {%- endcomment -%}
+  {%- assign series_prev = nil -%}
+  {%- assign series_next = nil -%}
+  {%- assign series_passed = false -%}
+  {%- assign series_waiting = '' | split: '' -%}
+
+  {%- for series_item in series_parts -%}
+    {%- if series_item.url == page.url -%}
+      {%- assign series_passed = true -%}
+    {%- elsif series_item.url == nil -%}
+      {%- if series_passed -%}
+        {%- assign series_waiting = series_waiting | push: series_item -%}
+      {%- endif -%}
+    {%- elsif series_passed -%}
+      {%- assign series_next = series_item -%}
+      {%- break -%}
+    {%- else -%}
+      {%- assign series_prev = series_item -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- capture series_waiting_text -%}
+    {%- if series_waiting.size == 1 -%}
+      Part {{ series_waiting.first.series_part }}, <em>{{ series_waiting.first.title | smartify }}</em>, is still being written.
+    {%- elsif series_waiting.size > 1 -%}
+      Parts {{ series_waiting | map: 'series_part' | array_to_sentence_string }} are still being written.
+    {%- endif -%}
+  {%- endcapture -%}
+
+  <aside class="series-next" aria-labelledby="series-next-label">
+    <h3 id="series-next-label">Continue the series</h3>
+
+    {%- if series_next -%}
+      <a class="series-next-card card post-preview" href="{{ series_next.url | relative_url }}">
+        {%- if series_next.image -%}
+          {%- assign series_image = series_next.image.path | default: series_next.image -%}
+          {%- capture series_image -%}
+            {%- include media-url.html src=series_image subpath=series_next.media_subpath -%}
+          {%- endcapture -%}
+          <div class="series-next-media">
+            <img src="{{ series_image | strip }}" alt="" loading="lazy">
+          </div>
+        {%- else -%}
+          <div class="series-next-media is-placeholder"><i class="fas fa-layer-group" aria-hidden="true"></i></div>
+        {%- endif -%}
+        <div class="series-next-body">
+          <div class="card-series">Next &middot; Part {{ series_next.series_part }} of {{ series_count }}</div>
+          <h4>{{ series_next.title }}</h4>
+          {%- if series_next.description -%}
+            <p>{{ series_next.description }}</p>
+          {%- endif -%}
+        </div>
+      </a>
+      {%- if series_waiting.size > 0 -%}
+        <p class="series-next-note">{{ series_waiting_text }}</p>
+      {%- endif -%}
+    {%- else -%}
+      <a class="series-next-card card post-preview" href="{{ series_doc.url | relative_url }}">
+        <div class="series-next-media is-placeholder"><i class="fas fa-layer-group" aria-hidden="true"></i></div>
+        <div class="series-next-body">
+          <div class="card-series">Series &middot; {{ series_count_text }}</div>
+          <h4>{{ series_doc.title }}</h4>
+          {%- if series_waiting.size > 0 -%}
+            <p>{{ series_waiting_text }} The series page lists everything that&rsquo;s out so far.</p>
+          {%- else -%}
+            <p>This is the last one. The series page lists them all.</p>
+          {%- endif -%}
+        </div>
+      </a>
+    {%- endif -%}
+
+    {%- if series_prev or series_next -%}
+      <div class="series-next-foot">
+        {%- if series_prev -%}
+          <a href="{{ series_prev.url | relative_url }}">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            Part {{ series_prev.series_part }}: {{ series_prev.title }}
+          </a>
+        {%- else -%}
+          <span></span>
+        {%- endif -%}
+        {%- if series_next -%}
+          <a href="{{ series_doc.url | relative_url }}">
+            All {{ series_count_text }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </aside>
+{%- else -%}
+  {%- include related-posts.html lang=include.lang -%}
+{%- endif -%}
