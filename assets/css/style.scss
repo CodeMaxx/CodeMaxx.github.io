@@ -468,10 +468,12 @@ $tn-max: 1140px;
 
 /* ---------- Post heading hierarchy ---------- */
 /* Theme steps content headings only ~0.18rem apart, so an h3 barely reads as a
-   sub-section. Widen the steps. Scoped to .post-page so the search overlay and
-   sidebar (which also use .content) are untouched. */
+   sub-section. Widen the steps, and make the section heading bold so a new
+   section stands apart from a sub-section. Scoped to .post-page so the search
+   overlay and sidebar (which also use .content) are untouched. */
 .post-page .content h2 {
   font-size: 1.75rem;
+  font-weight: 700;
 }
 .post-page .content h3 {
   font-size: 1.4rem;
