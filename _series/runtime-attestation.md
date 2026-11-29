@@ -1,5 +1,6 @@
 ---
 title: Windows Runtime Attestation Report
+description: "How to use the Windows Runtime Attestation API, what its signed reports cover, and how to verify them without trusting the normal kernel."
 links:
   - title: Companion sample on GitHub
     url: https://github.com/CodeMaxx/windows-runtime-attestation-report
