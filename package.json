@@ -17,7 +17,7 @@
     "svgo": "^4.1.0"
   },
   "scripts": {
-    "dev": "bundle exec jekyll serve --livereload --drafts --port 3000 --config _config.yml,_config_dev.yml",
+    "dev": "bundle exec jekyll serve --livereload --drafts --port 3000",
     "build": "bundle exec jekyll build",
     "test": "bundle exec rake test"
   },
