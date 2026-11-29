@@ -1,0 +1,45 @@
+{%- comment -%}
+  The box under a post's hero that lists every part of its series. Renders
+  nothing for a post that is not in a series.
+{%- endcomment -%}
+
+{%- include series-data.html id=page.series -%}
+
+{%- if series_doc -%}
+  {%- comment -%} A long series starts collapsed so it does not push the post down. {%- endcomment -%}
+  <details class="series-box"{% if series_count <= 7 %} open{% endif %}>
+    <summary>
+      <span class="series-kicker"><i class="fas fa-layer-group" aria-hidden="true"></i>Series</span>
+      <span class="series-box-name">{{ series_doc.title }}</span>
+      <span class="series-box-pos">Part {{ page.series_part }} of {{ series_count }}</span>
+      <i class="fas fa-angle-down series-box-chevron" aria-hidden="true"></i>
+    </summary>
+
+    <ol class="series-parts">
+      {%- for series_item in series_parts -%}
+        {%- if series_item.url == page.url -%}
+          <li class="is-current" aria-current="page">
+            <span class="series-num">{{ series_item.series_part }}</span>
+            <span class="series-title">{{ series_item.title }}</span>
+            <span class="series-state">You are here</span>
+          </li>
+        {%- elsif series_item.url -%}
+          <li>
+            <span class="series-num">{{ series_item.series_part }}</span>
+            <a class="series-title" href="{{ series_item.url | relative_url }}">{{ series_item.title }}</a>
+          </li>
+        {%- else -%}
+          <li class="is-planned">
+            <span class="series-num">{{ series_item.series_part }}</span>
+            <span class="series-title">{{ series_item.title | smartify }}</span>
+            <span class="series-state">Coming soon</span>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ol>
+
+    <a class="series-box-hub" href="{{ series_doc.url | relative_url }}">
+      About this series <i class="fas fa-arrow-right" aria-hidden="true"></i>
+    </a>
+  </details>
+{%- endif -%}

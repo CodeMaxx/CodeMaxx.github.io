@@ -45,6 +45,9 @@
   --accent-2: #4f3ff0; // indigo
   --accent-grad: linear-gradient(120deg, #1d7bf5 0%, #4f3ff0 100%);
   --accent-soft: rgba(79, 63, 240, 0.12);
+  /* Darker than --accent-grad, which goes too light for white text in dark
+     mode. White text on this is >= 4.5:1 in both themes. */
+  --accent-grad-strong: linear-gradient(120deg, #1667cf 0%, #4f3ff0 100%);
   /* Filled tag-pill hover: darker than --accent-1 so white text meets WCAG AA
      (white on #1565c0 ~= 5.7:1; --accent-1 #1d7bf5 was only ~4:1). */
   --tag-hover-bg: #1565c0;
@@ -1592,9 +1595,6 @@ div[class^='language-'] .code-header {
    404 / not-found — focused single-column recovery experience
    ============================================================ */
 .notfound {
-  /* Fixed accessible gradient (white text >= 4.5:1 in both themes); the
-     site --accent-grad goes too light for white text in dark mode. */
-  --nf-cta-grad: linear-gradient(120deg, #1667cf 0%, #4f3ff0 100%);
   display: flex;
   justify-content: center;
   padding: 3rem 0 4rem;
@@ -1641,7 +1641,7 @@ div[class^='language-'] .code-header {
   font-weight: 600;
   font-size: 1rem;
   color: #fff !important;
-  background: var(--nf-cta-grad);
+  background: var(--accent-grad-strong);
   box-shadow: 0 8px 22px var(--accent-soft);
   transition: transform 0.15s ease, box-shadow 0.2s ease;
 }
@@ -1719,7 +1719,7 @@ div[class^='language-'] .code-header {
 .notfound-links a:hover {
   transform: translateY(-2px);
   color: #fff !important;
-  background: var(--nf-cta-grad);
+  background: var(--accent-grad-strong);
   border-color: transparent;
   box-shadow: 0 8px 20px var(--accent-soft);
 }
@@ -1742,4 +1742,425 @@ div[class^='language-'] .code-header {
     padding: 0.45rem 0.9rem;
     font-size: 0.9rem;
   }
+}
+
+/* ============================================================
+   Multi-part series: the box under a post's hero, the next-part
+   card at the end of a post, the label on listing cards and the
+   series page. Markup lives in _includes/series-*.html and
+   _layouts/series.html.
+   ============================================================ */
+
+/* ---------- Small upper-case lines ---------- */
+.card-series,
+.series-kicker {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-1);
+}
+.series-kicker i {
+  margin-right: 0.4rem;
+}
+.card-series-pos,
+.series-state {
+  font-weight: 500;
+  color: var(--text-muted-color);
+}
+
+/* ---------- Label above a post title ---------- */
+.card-series {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.45rem;
+  row-gap: 0.1rem;
+  width: fit-content;
+  margin-bottom: 0.35rem;
+}
+.card-series i {
+  font-size: 0.85em;
+}
+.series-start {
+  padding: 0.05rem 0.5rem;
+  border-radius: 6px;
+  background: var(--accent-soft);
+}
+a.card-series {
+  text-decoration: none;
+}
+a.card-series:hover,
+a.card-series:focus-visible {
+  color: var(--accent-2);
+}
+a.card-series:hover .card-series-name,
+a.card-series:focus-visible .card-series-name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.feature-body .card-series {
+  margin-bottom: 0.5rem;
+}
+.feature-body .card-series + .feature-title {
+  margin-top: 0;
+}
+
+/* ---------- Listing card ---------- */
+/* The title link is stretched over the whole card; the series label and the
+   read-time tooltip sit above it. The card is its own stacking context so
+   those layers stay under the page's fixed controls. */
+#post-list .card-wrapper {
+  position: relative;
+  isolation: isolate;
+}
+.card-title-link,
+.card-title-link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+.card-title-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 12px;
+}
+.card-title-link:focus-visible {
+  outline: none;
+}
+.card-title-link:focus-visible::after {
+  outline: 2px solid var(--accent-1);
+  outline-offset: 2px;
+}
+#post-list a.card-series,
+#post-list .readtime {
+  position: relative;
+  z-index: 2;
+}
+/* Hovering the label should not also light up the title. */
+#post-list .card-wrapper:has(a.card-series:hover) .card-title {
+  color: var(--heading-color) !important;
+}
+
+/* ---------- Numbered marker for a part ---------- */
+.series-num {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-muted-color);
+}
+.is-planned .series-num,
+.series-planned .series-num {
+  border: 1px dashed color-mix(in srgb, var(--text-muted-color) 60%, transparent);
+}
+
+/* ---------- Box under the post hero ---------- */
+.series-box {
+  position: relative;
+  margin: 0 0 2rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 12px;
+  background: var(--card-bg);
+  overflow: hidden;
+}
+.series-box::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--accent-grad);
+}
+.series-box > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.65rem;
+  row-gap: 0.2rem;
+  padding: 0.8rem 1rem 0.8rem 1.15rem;
+  list-style: none;
+  cursor: pointer;
+}
+.series-box > summary::-webkit-details-marker {
+  display: none;
+}
+.series-box-name {
+  font-weight: 600;
+  color: var(--heading-color);
+}
+.series-box-pos {
+  margin-left: auto;
+  padding: 0.1rem 0.6rem;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-1);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.series-box-chevron {
+  color: var(--text-muted-color);
+  transition: transform 0.15s ease;
+}
+.series-box[open] .series-box-chevron {
+  transform: rotate(180deg);
+}
+.series-parts {
+  margin: 0;
+  padding: 0.15rem 1rem 0.35rem 1.15rem;
+  border-top: 1px solid var(--main-border-color);
+  list-style: none;
+}
+.series-parts li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.45rem 0;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.series-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+a.series-title {
+  color: var(--text-color);
+  text-decoration: none;
+}
+.series-parts li:has(a.series-title) .series-num {
+  border-color: var(--accent-1);
+  color: var(--accent-1);
+}
+.is-current .series-num {
+  border-color: transparent;
+  background: var(--accent-grad-strong);
+  color: #fff;
+}
+.is-current .series-title {
+  font-weight: 600;
+  color: var(--heading-color);
+}
+.is-current .series-state {
+  color: var(--accent-1);
+}
+.series-parts .is-planned {
+  color: var(--text-muted-color);
+}
+.series-state {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.series-box-hub {
+  display: block;
+  padding: 0.55rem 1rem 0.7rem 1.15rem;
+  border-top: 1px solid var(--main-border-color);
+  font-size: 0.85rem;
+  text-align: right;
+}
+.series-box-hub,
+.series-next-foot a {
+  color: var(--accent-1);
+  text-decoration: none;
+}
+.series-box-hub i,
+.series-next-foot i {
+  font-size: 0.8em;
+}
+a.series-title:hover,
+.series-box-hub:hover,
+.series-next-foot a:hover {
+  color: var(--accent-2);
+  text-decoration: underline;
+}
+/* Below xl the "Contents" button sits directly above the box. */
+@media (max-width: 1199.98px) {
+  .series-box {
+    margin-top: 1rem;
+  }
+}
+/* Phones: label, position and chevron share a row, series name below. */
+@media (max-width: 575.98px) {
+  .series-box-name {
+    order: 4;
+    flex-basis: 100%;
+  }
+  .series-box-pos {
+    margin-left: 0;
+  }
+  .series-box-chevron {
+    margin-left: auto;
+  }
+}
+
+/* ---------- Next-part card at the end of a post ---------- */
+.series-next {
+  margin-bottom: 2rem;
+}
+.series-next > h3 {
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--label-color);
+}
+.series-next-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  color: inherit;
+  text-decoration: none;
+}
+/* Sits above the card's hover tint so the image is not washed out. */
+.series-next-media {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  aspect-ratio: 1200 / 630;
+  background: var(--img-bg);
+}
+.series-next-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.series-next-media.is-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 6rem;
+  aspect-ratio: auto;
+  background: var(--accent-grad);
+  color: #fff;
+  font-size: 2rem;
+}
+.series-next-body {
+  padding: 1.1rem 1.25rem 1.2rem;
+}
+.series-next-body h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: var(--heading-color);
+}
+.series-next-card:hover h4 {
+  color: var(--accent-2);
+}
+.series-next-body p,
+.series-next-note {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted-color);
+}
+.series-next-note {
+  margin-top: 0.8rem;
+  font-size: 0.88rem;
+}
+.series-next-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+}
+@media (min-width: 576px) {
+  .series-next-card {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .series-next-media {
+    flex-basis: 50%;
+  }
+  .series-next-media.is-placeholder {
+    flex-basis: 7rem;
+  }
+  .series-next-body h4 {
+    font-size: 1.05rem;
+  }
+}
+
+/* ---------- Series page ---------- */
+.series-page .series-kicker {
+  margin: 1.75rem 0 0;
+}
+.series-page .listing-title {
+  margin-top: 0.4rem;
+}
+.series-intro {
+  max-width: 46rem;
+}
+.series-intro p {
+  margin: 0;
+}
+.series-intro p + p {
+  margin-top: 0.6rem;
+}
+.series-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.25rem;
+}
+.series-cta {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border-radius: 8px;
+  background: var(--accent-grad-strong);
+  color: #fff !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+.series-cta:hover {
+  filter: brightness(1.08);
+}
+.series-cta i {
+  margin-left: 0.25rem;
+  font-size: 0.8em;
+}
+.series-link {
+  color: var(--text-muted-color);
+  text-decoration: none;
+}
+.series-link:hover {
+  color: var(--accent-2);
+}
+#post-list .series-planned {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px dashed color-mix(in srgb, var(--text-muted-color) 50%, transparent);
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+}
+#post-list .series-planned .series-num {
+  margin-top: 0.1rem;
+}
+#post-list .series-planned .card-series,
+#post-list .series-planned .card-title,
+#post-list .series-planned p {
+  color: var(--text-muted-color) !important;
+}
+#post-list .series-planned .card-title {
+  margin: 0 0 0.3rem;
+  font-size: 1.15rem;
+}
+#post-list .series-planned p {
+  margin: 0;
+  font-size: 0.95rem;
 }
