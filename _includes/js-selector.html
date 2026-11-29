@@ -60,11 +60,16 @@
 {% include jsdelivr-combine.html urls=urls %}
 
 {% if has_toc %}
-  <!-- A module script is deferred, so this runs after tocbot loads and before the theme starts it. -->
+  {% comment %}
+    A heading reached from the Contents stops below the sticky top nav
+    (scroll-padding-top in style.scss). Give tocbot the same offset, so it
+    highlights that heading and not the one above it.
+
+    A module script is deferred, so this runs after tocbot loads and before
+    the theme starts it. Keep `//` comments out of the script: the production
+    build joins it into one line, where such a comment disables the rest.
+  {% endcomment %}
   <script type="module">
-    // A heading reached from the Contents stops below the sticky top nav
-    // (scroll-padding-top in style.scss). Give tocbot the same offset, so it
-    // highlights that heading and not the one above it.
     const navOffset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     const withNavOffset = (run) => (options) =>
       run({ ...options, headingsOffset: (options.headingsOffset ?? 0) + navOffset });
