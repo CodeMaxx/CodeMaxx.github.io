@@ -85,5 +85,19 @@ task :test do
     end
   end
   
-  HTMLProofer.check_directory('./_site', options).run
+  proofer = HTMLProofer.check_directory('./_site', options)
+  begin
+    proofer.run
+  rescue SystemExit
+    # External sites fail now and then. When external links are the only
+    # failures, check those links once more before failing the run.
+    failures = proofer.failed_checks
+    raise unless failures.all? { |failure| failure.check_name == 'Links > External' }
+
+    urls = failures.map { |failure| failure.description[/\AExternal link (\S+) failed/, 1] }
+    raise if urls.include?(nil)
+
+    sleep 10
+    HTMLProofer.check_links(urls.uniq, options).run
+  end
 end
