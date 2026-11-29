@@ -19,7 +19,7 @@
   "scripts": {
     "dev": "bundle exec jekyll serve --livereload --drafts --port 3000 --config _config.yml,_config_dev.yml",
     "build": "bundle exec jekyll build",
-    "test": "bundle exec htmlproofer ./_site --verbose"
+    "test": "bundle exec rake test"
   },
   "engines": {
     "node": ">=18",
