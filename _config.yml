@@ -220,6 +220,7 @@ exclude:
   - scripts
   - Gemfile
   - Gemfile.lock
+  - Rakefile
 
 jekyll-archives:
   enabled: [tags]
