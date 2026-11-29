@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" width="720" height="384" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Security software and the attacker share the kernel</title>
+  <desc id="d">Inside kernel mode, a security driver (anti-cheat, EDR, antivirus) checks what is loaded. Next to it, an attacker's driver (a cheat or kernel malware) can hide and tamper. A double-headed arrow joins the two, and a line underneath says they run at the same privilege level, so neither one is above the other. Below the kernel, user mode holds games and apps, which can't see into the kernel.</desc>
+
+  <defs>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#2A2A35" flood-opacity="0.18"/>
+    </filter>
+    <pattern id="paper" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#2A2A35" fill-opacity="0.05"/>
+    </pattern>
+    <marker id="am" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0.5 L10,5 L0,9.5 Z" fill="#2A2A35"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="384" fill="#FBF7F1"/>
+  <rect x="0" y="0" width="720" height="384" fill="url(#paper)"/>
+
+  <!-- ===== Kernel mode: one zone, two drivers ===== -->
+  <rect x="24" y="24" width="672" height="252" rx="16" fill="#2A2A35" opacity="0.06"/>
+  <text x="48" y="60" font-size="18" font-weight="700" letter-spacing="0.6" fill="#6B6B7B">Kernel mode</text>
+
+  <g filter="url(#soft)">
+    <rect x="48" y="80" width="276" height="128" rx="16" fill="#FFFFFF" stroke="#2A2A35" stroke-width="2.5"/>
+  </g>
+  <text x="186" y="120" text-anchor="middle" font-size="21" font-weight="700" fill="#2A2A35">Security driver</text>
+  <text x="186" y="147" text-anchor="middle" font-size="15.5" fill="#6B6B7B">anti-cheat, EDR, antivirus</text>
+  <text x="186" y="184" text-anchor="middle" font-size="17" fill="#2A2A35">checks what is loaded</text>
+
+  <g filter="url(#soft)">
+    <rect x="396" y="80" width="276" height="128" rx="16" fill="#FBDDD6" stroke="#E8503A" stroke-width="2.5"/>
+  </g>
+  <text x="534" y="120" text-anchor="middle" font-size="21" font-weight="700" fill="#C8402F">Attacker's driver</text>
+  <text x="534" y="147" text-anchor="middle" font-size="15.5" fill="#6B6B7B">cheat or kernel malware</text>
+  <text x="534" y="184" text-anchor="middle" font-size="17" font-weight="700" fill="#C8402F">can hide and tamper</text>
+
+  <!-- ===== Neither driver is above the other ===== -->
+  <line x1="336" y1="144" x2="384" y2="144" stroke="#2A2A35" stroke-width="3" marker-start="url(#am)" marker-end="url(#am)"/>
+  <text x="360" y="250" text-anchor="middle" font-size="17" font-weight="700" fill="#2A2A35">Same privilege level: neither one is above the other.</text>
+
+  <!-- ===== User mode ===== -->
+  <rect x="24" y="292" width="672" height="68" rx="16" fill="#2A2A35" opacity="0.06"/>
+  <text x="48" y="332" font-size="18" font-weight="700" letter-spacing="0.6" fill="#6B6B7B">User mode</text>
+  <text x="672" y="332" text-anchor="end" font-size="16" fill="#6B6B7B">games and apps can't see into the kernel</text>
+</svg>

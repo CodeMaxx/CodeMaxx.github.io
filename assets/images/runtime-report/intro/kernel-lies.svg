@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" width="720" height="372" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Two answers to the same question</title>
+  <desc id="d">The same question, "is anything loaded that shouldn't be?", is asked twice. The hacked normal kernel in VTL0 answers "all clean", but the attacker is the one answering. The Secure Kernel in VTL1 answers with a signed report the hacked kernel cannot forge.</desc>
+
+  <defs>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#2A2A35" flood-opacity="0.18"/>
+    </filter>
+    <pattern id="paper" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#2A2A35" fill-opacity="0.05"/>
+    </pattern>
+    <marker id="am" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0.5 L10,5 L0,9.5 Z" fill="#2A2A35"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="372" fill="#FBF7F1"/>
+  <rect x="0" y="0" width="720" height="372" fill="url(#paper)"/>
+
+  <text x="360" y="48" text-anchor="middle" font-size="20" font-weight="700" fill="#2A2A35">"Is anything loaded that shouldn't be?"</text>
+
+  <!-- ===== Left: the hacked kernel ===== -->
+  <g filter="url(#soft)">
+    <rect x="24" y="72" width="324" height="232" rx="16" fill="#FBDDD6" stroke="#E8503A" stroke-width="2.5"/>
+  </g>
+  <text x="186" y="112" text-anchor="middle" font-size="20" font-weight="700" fill="#C8402F">Ask the hacked kernel</text>
+  <text x="186" y="138" text-anchor="middle" font-size="15.5" fill="#6B6B7B">VTL0, possibly compromised</text>
+  <rect x="48" y="156" width="276" height="76" rx="12" fill="#FFFFFF" stroke="#E8503A" stroke-width="2"/>
+  <text x="186" y="204" text-anchor="middle" font-size="28" font-weight="700" fill="#2A2A35">"All clean."</text>
+  <text x="186" y="272" text-anchor="middle" font-size="17" font-weight="700" fill="#C8402F">the attacker is answering</text>
+
+  <!-- ===== Right: the Secure Kernel ===== -->
+  <g filter="url(#soft)">
+    <rect x="372" y="72" width="324" height="232" rx="16" fill="#EAF6FB" stroke="#3E8FBF" stroke-width="2.5"/>
+  </g>
+  <text x="534" y="112" text-anchor="middle" font-size="20" font-weight="700" fill="#2E5AA8">Ask the Secure Kernel</text>
+  <text x="534" y="138" text-anchor="middle" font-size="15.5" fill="#6B6B7B">VTL1, out of the attacker's reach</text>
+  <rect x="396" y="156" width="276" height="76" rx="12" fill="#FFFFFF" stroke="#3E8FBF" stroke-width="2"/>
+  <g transform="translate(424,176)">
+    <rect x="0" y="14" width="26" height="20" rx="4.5" fill="#2E5AA8"/>
+    <path d="M4.2,14 V9.5 a8.8,8.8 0 0 1 17.6,0 V14" fill="none" stroke="#2E5AA8" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="13" cy="24" r="3" fill="#FFFFFF"/>
+  </g>
+  <text x="556" y="190" text-anchor="middle" font-size="20" font-weight="700" fill="#2A2A35">a signed report</text>
+  <text x="556" y="214" text-anchor="middle" font-size="15.5" fill="#6B6B7B">facts + a signature</text>
+  <text x="534" y="272" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5AA8">the attacker can't forge this</text>
+
+  <text x="360" y="344" text-anchor="middle" font-size="15" fill="#8A8A98">The Secure Kernel signs its answer so your server can verify it.</text>
+</svg>

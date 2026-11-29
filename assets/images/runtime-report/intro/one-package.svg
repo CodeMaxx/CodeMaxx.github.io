@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">One signed package, several report types</title>
+  <desc id="d">The runtime attestation package under one Secure Kernel signature. The top row holds the package header, a fresh challenge, which is the server's nonce, and the report digests, one hash per report. The bottom row holds the reports: the driver report, the hotpatch report and the code integrity report.</desc>
+
+  <defs>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#2A2A35" flood-opacity="0.18"/>
+    </filter>
+    <pattern id="paper" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#2A2A35" fill-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="720" height="380" fill="#FBF7F1"/>
+  <rect x="0" y="0" width="720" height="380" fill="url(#paper)"/>
+
+  <!-- ===== The signed outer envelope ===== -->
+  <g filter="url(#soft)">
+    <rect x="24" y="24" width="672" height="332" rx="16" fill="#FFFFFF" stroke="#3E8FBF" stroke-width="2.5"/>
+  </g>
+  <text x="48" y="64" font-size="19" font-weight="700" fill="#2E5AA8">The signed report package</text>
+  <g transform="translate(432,40)">
+    <rect x="0" y="0" width="240" height="38" rx="19" fill="#EAF6FB" stroke="#3E8FBF" stroke-width="2.5"/>
+    <g transform="translate(18,11)">
+      <rect x="0" y="6" width="15" height="11" rx="2.5" fill="#2E5AA8"/>
+      <path d="M2.2,6 V3.9 a5.3,5.3 0 0 1 10.6,0 V6" fill="none" stroke="#2E5AA8" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="7.5" cy="11.5" r="1.7" fill="#EAF6FB"/>
+    </g>
+    <text x="132" y="24.5" text-anchor="middle" font-size="15.5" font-weight="700" fill="#2E5AA8">Secure Kernel signature</text>
+  </g>
+
+  <!-- ===== Top row: header, nonce, digests ===== -->
+  <rect x="48" y="96" width="200" height="84" rx="12" fill="#FFFFFF" stroke="#8A8A98" stroke-width="2"/>
+  <text x="148" y="131" text-anchor="middle" font-size="17" font-weight="700" fill="#2A2A35">Package header</text>
+  <text x="148" y="156" text-anchor="middle" font-size="15.5" fill="#6B6B7B">version and sizes</text>
+
+  <rect x="260" y="96" width="200" height="84" rx="12" fill="#FFF6E0" stroke="#FFB020" stroke-width="2"/>
+  <text x="360" y="131" text-anchor="middle" font-size="17" font-weight="700" fill="#8A6A10">Fresh challenge</text>
+  <text x="360" y="156" text-anchor="middle" font-size="15.5" fill="#6B6B7B">the server's nonce</text>
+
+  <rect x="472" y="96" width="200" height="84" rx="12" fill="#FFFFFF" stroke="#8A8A98" stroke-width="2"/>
+  <text x="572" y="131" text-anchor="middle" font-size="17" font-weight="700" fill="#2A2A35">Report digests</text>
+  <text x="572" y="156" text-anchor="middle" font-size="15.5" fill="#6B6B7B">one hash per report</text>
+
+  <!-- ===== Bottom row: the reports ===== -->
+  <rect x="48" y="192" width="200" height="140" rx="12" fill="#EAF6FB" stroke="#3E8FBF" stroke-width="2"/>
+  <text x="148" y="230" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5AA8">Driver</text>
+  <text x="148" y="253" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5AA8">report</text>
+  <text x="148" y="286" text-anchor="middle" font-size="15.5" fill="#6B6B7B">which drivers</text>
+  <text x="148" y="308" text-anchor="middle" font-size="15.5" fill="#6B6B7B">have loaded</text>
+
+  <rect x="260" y="192" width="200" height="140" rx="12" fill="#EAF6FB" stroke="#3E8FBF" stroke-width="2"/>
+  <text x="360" y="230" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5AA8">Hotpatch</text>
+  <text x="360" y="253" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5AA8">report</text>
+  <text x="360" y="286" text-anchor="middle" font-size="15.5" fill="#6B6B7B">what's patched</text>
+  <text x="360" y="308" text-anchor="middle" font-size="15.5" fill="#6B6B7B">right now</text>
+
+  <rect x="472" y="192" width="200" height="140" rx="12" fill="#EAF6FB" stroke="#3E8FBF" stroke-width="2"/>
+  <text x="572" y="230" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5AA8">Code Integrity</text>
+  <text x="572" y="253" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5AA8">report</text>
+  <text x="572" y="286" text-anchor="middle" font-size="15.5" fill="#6B6B7B">the policy</text>
+  <text x="572" y="308" text-anchor="middle" font-size="15.5" fill="#6B6B7B">in force</text>
+</svg>
