@@ -674,6 +674,51 @@ div[class^='language-'] .code-header {
   padding-left: 0;
   padding-right: 0;
 }
+@media (max-width: 575.98px) {
+  #archives ul li,
+  #page-tag .tag-list li > a {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    white-space: normal;
+  }
+
+  #archives ul li {
+    // Keep wrapped titles in their own column and stretch the timeline
+    // through rows that grow taller.
+    display: grid;
+    grid-template-columns: 1.5rem 1.75rem minmax(0, 1fr);
+    align-items: baseline;
+    position: relative;
+    padding-block: 0.75rem;
+    line-height: 1.5rem;
+
+    &::before {
+      position: absolute;
+      bottom: 0;
+      height: auto;
+    }
+
+    .date {
+      right: auto;
+    }
+
+    > a {
+      position: static;
+      margin-left: 3.125rem;
+
+      &::before {
+        position: absolute;
+        top: calc(1.5rem - 4px);
+        left: 75px;
+      }
+    }
+  }
+
+  #page-tag .tag-list li::before {
+    flex-shrink: 0;
+  }
+}
 /* External-link badge in the archives / tag / related-posts / recent-posts listings. */
 #archives .external-link-icon,
 .tag-list .external-link-icon,
