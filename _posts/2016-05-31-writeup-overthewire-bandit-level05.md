@@ -18,7 +18,11 @@ ctf_category: Wargame
 description: "Using find with a size filter to locate the password among many decoy files"
 ---
 
-> **Level goal:** The password for the next level is stored in a file somewhere under the inhere directory and has all of the following properties: - human-readable - 1033 bytes in size - not executable
+> **Level goal:** The password for the next level is stored in a file somewhere under the inhere directory and has all of the following properties:
+>
+> - human-readable
+> - 1033 bytes in size
+> - not executable
 
 **Commands you may need:** `ls`, `cd`, `cat`, `file`, `du`, `find`
 
