@@ -50,6 +50,7 @@
 
 {% if page.content contains '<h2' or page.content contains '<h3' and site.toc and page.toc %}
   {% assign urls = urls | append: ',' | append: site.data.origin[type].toc.js %}
+  {% assign has_toc = true %}
 {% endif %}
 
 {% if page.mermaid %}
@@ -57,6 +58,20 @@
 {% endif %}
 
 {% include jsdelivr-combine.html urls=urls %}
+
+{% if has_toc %}
+  <!-- A module script is deferred, so this runs after tocbot loads and before the theme starts it. -->
+  <script type="module">
+    // A heading reached from the Contents stops below the sticky top nav
+    // (scroll-padding-top in style.scss). Give tocbot the same offset, so it
+    // highlights that heading and not the one above it.
+    const navOffset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const withNavOffset = (run) => (options) =>
+      run({ ...options, headingsOffset: (options.headingsOffset ?? 0) + navOffset });
+
+    window.tocbot = { ...tocbot, init: withNavOffset(tocbot.init), refresh: withNavOffset(tocbot.refresh) };
+  </script>
+{% endif %}
 
 {% case page.layout %}
   {% when 'home', 'categories', 'post', 'page' %}
