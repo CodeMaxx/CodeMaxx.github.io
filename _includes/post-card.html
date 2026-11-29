@@ -114,7 +114,6 @@
         {% if post.tags.size > 0 %}
           <div class="card-tags">
             {% for tag in post.tags limit: 4 %}
-              {% assign tag_slug = tag | slugify | url_encode %}
               <span class="card-tag">{{ tag }}</span>
             {% endfor %}
           </div>

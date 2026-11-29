@@ -1,17 +1,17 @@
 {
-  "name": "indigo",
+  "name": "akashtrehan-site",
   "version": "0.1.0",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sergiokopplin/indigo.git"
+    "url": "git+https://github.com/CodeMaxx/CodeMaxx.github.io.git"
   },
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/sergiokopplin/indigo/issues"
+    "url": "https://github.com/CodeMaxx/CodeMaxx.github.io/issues"
   },
-  "homepage": "https://github.com/sergiokopplin/indigo#readme",
+  "homepage": "https://www.akashtrehan.com/",
   "devDependencies": {
     "sharp": "^0.35.5",
     "svgo": "^4.1.0"
