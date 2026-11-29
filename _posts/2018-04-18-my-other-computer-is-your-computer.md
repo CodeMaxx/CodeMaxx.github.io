@@ -3,8 +3,10 @@ title: "My Other Computer is Your Computer - Malware Classification"
 layout: post
 date: 2018-05-06 00:00
 image:
-  path: /assets/images/malware/malware-wide.png
+  path: /assets/images/malware/malware-wide.webp
   alt: "Dark screen of hex and HTML code with a magnifying glass highlighting the word MALWARE in orange"
+social_image:
+  path: /assets/images/malware/malware-wide.png
 tags:
 - Security
 - Malware Analysis
