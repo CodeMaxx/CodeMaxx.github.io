@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 382" width="720" height="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Three existing kinds of attestation, side by side</title>
+  <desc id="d">A comparison of what each kind of attestation covers and where it stops. Measured boot, from firmware and boot code: covers what loaded during startup; stops when startup ends, so later loads are not recorded. Linux IMA, from the Linux kernel itself: covers files and kernel modules as each one loads; stops once a file has loaded, so memory changes are not seen. Enclave attestation, from the enclave platform: covers the code inside the enclave; stops at the edge of the enclave, and does not describe what the OS has loaded.</desc>
+
+  <defs>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#2A2A35" flood-opacity="0.18"/>
+    </filter>
+    <pattern id="paper" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#2A2A35" fill-opacity="0.05"/>
+    </pattern>
+    <marker id="am" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0.5 L10,5 L0,9.5 Z" fill="#2A2A35"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="382" fill="#FBF7F1"/>
+  <rect x="0" y="0" width="720" height="382" fill="url(#paper)"/>
+
+  <text x="258" y="42" font-size="15.5" font-weight="700" letter-spacing="0.4" fill="#6B6B7B">What it covers</text>
+  <text x="468" y="42" font-size="15.5" font-weight="700" letter-spacing="0.4" fill="#6B6B7B">Where it stops</text>
+
+  <g filter="url(#soft)">
+    <rect x="24" y="58" width="672" height="92" rx="14" fill="#FFFFFF" stroke="#2A2A35" stroke-width="2.5"/>
+  </g>
+  <text x="44" y="99" font-size="18" font-weight="700" fill="#2A2A35">Measured boot</text>
+  <text x="44" y="123" font-size="15" fill="#6B6B7B">from firmware and boot code</text>
+  <text x="258" y="99" font-size="16" fill="#2A2A35">What loaded</text>
+  <text x="258" y="122" font-size="16" fill="#2A2A35">during startup</text>
+  <text x="468" y="99" font-size="15.5" font-weight="700" fill="#C8402F">When startup ends</text>
+  <text x="468" y="122" font-size="15" fill="#6B6B7B">Later loads aren't recorded</text>
+
+  <g filter="url(#soft)">
+    <rect x="24" y="162" width="672" height="92" rx="14" fill="#FFFFFF" stroke="#2A2A35" stroke-width="2.5"/>
+  </g>
+  <text x="44" y="203" font-size="18" font-weight="700" fill="#2A2A35">Linux IMA</text>
+  <text x="44" y="227" font-size="15" fill="#6B6B7B">from the Linux kernel itself</text>
+  <text x="258" y="203" font-size="16" fill="#2A2A35">Files and kernel modules,</text>
+  <text x="258" y="226" font-size="16" fill="#2A2A35">as each one loads</text>
+  <text x="468" y="203" font-size="15.5" font-weight="700" fill="#C8402F">Once a file has loaded</text>
+  <text x="468" y="226" font-size="15" fill="#6B6B7B">Memory changes aren't seen</text>
+
+  <g filter="url(#soft)">
+    <rect x="24" y="266" width="672" height="92" rx="14" fill="#FFFFFF" stroke="#2A2A35" stroke-width="2.5"/>
+  </g>
+  <text x="44" y="307" font-size="18" font-weight="700" fill="#2A2A35">Enclave attestation</text>
+  <text x="44" y="331" font-size="15" fill="#6B6B7B">from the enclave platform</text>
+  <text x="258" y="307" font-size="16" fill="#2A2A35">The code inside</text>
+  <text x="258" y="330" font-size="16" fill="#2A2A35">the enclave</text>
+  <text x="468" y="307" font-size="15.5" font-weight="700" fill="#C8402F">At the enclave's edge</text>
+  <text x="468" y="330" font-size="15" fill="#6B6B7B">Not what the OS has loaded</text>
+</svg>

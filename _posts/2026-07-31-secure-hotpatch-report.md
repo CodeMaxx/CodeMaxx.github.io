@@ -4,10 +4,10 @@ layout: post
 date: 2026-07-31 08:00
 last_modified_at: 2026-09-14
 image:
-  path: /assets/images/hotpatch/hero-hotpatch.svg
-  alt: "Patch or attack? Part 3 of the Windows Runtime Attestation Report series: The Secure Hotpatch Report, above a strip of kernel-mode code with modified bytes highlighted."
+  path: /assets/images/runtime-report/hotpatch/hero-hotpatch.svg
+  alt: "Patch or attack? Part 4 of the Windows Runtime Attestation Report series: The Secure Hotpatch Report, above a strip of kernel-mode code with modified bytes highlighted."
 social_image:
-  path: /assets/images/hotpatch/hero-hotpatch.png
+  path: /assets/images/runtime-report/hotpatch/hero-hotpatch.png
   width: 2400
   height: 1260
 tags:
@@ -19,7 +19,7 @@ tags:
 - Endpoint Security
 blog: true
 series: runtime-attestation
-series_part: 3
+series_part: 4
 description: "How the Windows Secure Hotpatch Report uses VTL1 attestation to help anti-cheat and security tools tell legitimate hotpatches from kernel tampering."
 ---
 
@@ -37,7 +37,7 @@ A decade ago, that was an open-and-shut case. Nobody rewrites running kernel-mod
 
 Today, Windows patches its own kernel and drivers all the time, live, using [secure hotpatches](https://techcommunity.microsoft.com/blog/windowsosplatform/hotpatching-on-windows/2959541){: target="_blank" rel="noopener" }. The exact same signal---dynamically modified kernel-mode code---now means one of two opposite things: a malicious cheat hook, or a perfectly legitimate Microsoft fix.
 
-![A gamer playing a first-person shooter at a desktop computer, illustrating the online games protected by anti-cheat software.](/assets/images/hotpatch/online-fps-gameplay.jpg){: .shadow }
+![A gamer playing a first-person shooter at a desktop computer, illustrating the online games protected by anti-cheat software.](/assets/images/runtime-report/hotpatch/online-fps-gameplay.jpg){: .shadow }
 _Some players use cheats to gain an unfair advantage in online games._
 
 ## Hotpatch or hook?
@@ -78,7 +78,7 @@ The Secure Hotpatch Report solves this dilemma by detailing precisely which kern
 
 The whole idea fits in one picture:
 
-![A modified region in the kernel: cheat or patch? The address is checked against an attested list of hotpatched images signed by the Secure Kernel; inside a reported image means a legitimate hotpatch could explain it, outside means no legitimate hotpatch explains it at all.](/assets/images/hotpatch/cheat-or-patch.svg){: .shadow }
+![A modified region in the kernel: cheat or patch? The address is checked against an attested list of hotpatched images signed by the Secure Kernel; inside a reported image means a legitimate hotpatch could explain it, outside means no legitimate hotpatch explains it at all.](/assets/images/runtime-report/hotpatch/cheat-or-patch.svg){: .shadow }
 _The report tells you whether the image is legitimately hotpatched._
 
 > For context: this isn't a reverse-engineering writeup. I'm on the Windows Secure Kernel team at Microsoft, and the Secure Hotpatch Report is a feature I built. Hotpatching on Windows is my team's work. So this is the view from the inside.
@@ -98,7 +98,7 @@ Here's all the background you need on how that works:
 
 - You verify the package signature (RSA-PSS over SHA-512) against the public half of the VBS signing key, IDKS. Once verified, you validate individual report digests before parsing their contents. That cryptographic chain ensures trust even if VTL0 is compromised.
 
-![The Secure Hotpatch Report crosses the VBS trust boundary: a VTL0 process sends a request and nonce; the Secure Kernel in VTL1 collects active hotpatch state, builds the package, and signs it with the IDKS private key; the signed package is returned to be verified and read.](/assets/images/hotpatch/vtl-trust-boundary.svg){: .shadow }
+![The Secure Hotpatch Report crosses the VBS trust boundary: a VTL0 process sends a request and nonce; the Secure Kernel in VTL1 collects active hotpatch state, builds the package, and signs it with the IDKS private key; the signed package is returned to be verified and read.](/assets/images/runtime-report/hotpatch/vtl-trust-boundary.svg){: .shadow }
 _Your process asks with a nonce, the Secure Kernel answers and signs._
 
 (Deep dives into the broader trust model, package layout, and API internals are covered in companion posts, coming soon. This post focuses specifically on the hotpatch report.)
@@ -195,7 +195,7 @@ The name, by contrast, does not come from the patch at all. The Secure Kernel qu
 
 Here's the split at a glance:
 
-![Which HOTPATCH_INFO_ENTRY fields to trust: BaseCheckSum and BaseTimeDateStamp are the authoritative identity, verified in VTL1; BaseImageName is informational only, captured from VTL0 and spoofable.](/assets/images/hotpatch/trust-the-checksum.svg){: .shadow }
+![Which HOTPATCH_INFO_ENTRY fields to trust: BaseCheckSum and BaseTimeDateStamp are the authoritative identity, verified in VTL1; BaseImageName is informational only, captured from VTL0 and spoofable.](/assets/images/runtime-report/hotpatch/trust-the-checksum.svg){: .shadow }
 _A cheat can spoof module names._
 
 > If you branch on `BaseImageName`, a cheat that renames or spoofs a module can steer your logic. If you key on `(BaseCheckSum, BaseTimeDateStamp)`, there's nothing left to spoof.
@@ -259,8 +259,8 @@ The sample also prints the driver report, a signed inventory of the drivers load
 
 Thank you for reading! If something here is unclear, or you spot a mistake, let me know in the comments. I'd love to hear from you. :)
 
-> New to the series? The concept post is coming soon. In the meantime, grab the [sample repository](https://github.com/CodeMaxx/windows-runtime-attestation-report){: target="_blank" rel="noopener" } and try querying attestation state on your own test environments.
+> New to the series? Start with [Part 1](/runtime-attestation-report-intro/), the concept post. You can also grab the [sample repository](https://github.com/CodeMaxx/windows-runtime-attestation-report){: target="_blank" rel="noopener" } and try querying attestation state on your own test environments.
 {: .prompt-tip }
 
-> Note on post order: This article is Part 3 of my series. Because of multiple requests for details on the hotpatch attestation report, I am publishing this deep dive ahead of Parts 1 and 2 (the core Runtime Attestation Report architecture and report format posts). These companion posts are coming shortly.
+> Note on post order: This article is Part 4 of my series. Because of multiple requests for details on the hotpatch attestation report, I am publishing this deep dive ahead of Parts 1 to 3 (the core Runtime Attestation Report architecture and report format posts). [Part 1](/runtime-attestation-report-intro/) is now live, and Parts 2 and 3 are coming shortly.
 {: .prompt-danger }
