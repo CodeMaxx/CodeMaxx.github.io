@@ -2128,6 +2128,12 @@ a.series-title:hover,
   margin-top: 0.9rem;
   font-size: 0.9rem;
 }
+@media (max-width: 575.98px) {
+  a.card-series,
+  .series-next-foot a {
+    min-height: 24px;
+  }
+}
 @media (min-width: 576px) {
   .series-next-card {
     flex-direction: row;
