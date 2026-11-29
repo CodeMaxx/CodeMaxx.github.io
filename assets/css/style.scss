@@ -460,6 +460,12 @@ $tn-max: 1140px;
   font-size: 0.88rem;
 }
 
+// Offset the sticky Contents bar's height so it doesn't push the button
+// down or shift the article when the theme toggles its visibility.
+#toc-bar {
+  margin-bottom: -(variables.$topbar-height);
+}
+
 /* ---------- Post heading hierarchy ---------- */
 /* Theme steps content headings only ~0.18rem apart, so an h3 barely reads as a
    sub-section. Widen the steps. Scoped to .post-page so the search overlay and
