@@ -42,11 +42,15 @@ task :test do
   
   # Load config from YAML file
   config = YAML.load_file('.htmlproofer.yaml')
+  site_url = YAML.load_file('_config.yml')['url']
   
   options = {
     allow_hash_href: config['allow_hash_href'] || true,
     allow_missing_href: config['allow_missing_href'] || false,
     ignore_empty_mailto: true,
+    # Check links to this site against the build. A new page is not on the
+    # live site until it is deployed.
+    swap_urls: { %r{\A#{Regexp.escape(site_url)}/} => '/' },
     typhoeus: {
       headers: {
         "User-Agent" => "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
