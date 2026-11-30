@@ -34,11 +34,11 @@ If you would like to follow along, all the code in this walkthrough is in the co
 
 The sample is already set up with all of these. You need them only if you call `GetRuntimeAttestationReport` from your own project:
 
-- **Windows SDK 10.0.29648**, available through the [`Microsoft.Windows.SDK.CPP` 10.0.29648.1000-preview](https://www.nuget.org/packages/Microsoft.Windows.SDK.CPP/10.0.29648.1000-preview){: target="_blank" rel="noopener" } NuGet package. That package holds the headers. The import libraries, including `onecore.lib`, are in `Microsoft.Windows.SDK.CPP.x64` and `Microsoft.Windows.SDK.CPP.arm64`, so add the one for your architecture as well.
+- **Windows SDK 10.0.29648**, available through the [`Microsoft.Windows.SDK.CPP` 10.0.29648.1000-preview](https://www.nuget.org/packages/Microsoft.Windows.SDK.CPP/10.0.29648.1000-preview){: target="_blank" rel="noopener" } NuGet package. That package holds the headers.
 
 - Ensure `NTDDI_VERSION >= NTDDI_WIN11_GE` is set in your build configuration.
 
-- Link against **`onecore.lib`** for the API export.
+- Link against **`onecore.lib`** for the API export. The import libraries are in the `Microsoft.Windows.SDK.CPP.x64` and `Microsoft.Windows.SDK.CPP.arm64` NuGet packages, so add the one for your architecture as well.
 
 ### Runtime requirements
 
