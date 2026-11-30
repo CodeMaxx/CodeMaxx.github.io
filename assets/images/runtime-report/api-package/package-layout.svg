@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 716" width="720" height="716" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">The layout of a runtime report package</title>
+  <desc id="d">A runtime report package, top to bottom. The signed part holds the package header, the 32-byte nonce, and one digest header per report: two are drawn, for the driver report and the hotpatch report, followed by dots because there can be more. The signature blob follows, and it is an RSA-PSS signature over the signed part. The authenticated part comes last and holds the reports, each with its own report header: the driver report and the hotpatch report are drawn, followed by dots because there can be more. An arrow runs from each digest header to the report it is the hash of, so a report is trusted only when its hash matches its digest header.</desc>
+
+  <defs>
+    <filter id="soft" x="-10%" y="-30%" width="120%" height="170%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#2A2A35" flood-opacity="0.18"/>
+    </filter>
+    <pattern id="paper" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#2A2A35" fill-opacity="0.05"/>
+    </pattern>
+    <marker id="am" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0.5 L10,5 L0,9.5 Z" fill="#2A2A35"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="716" fill="#FBF7F1"/>
+  <rect x="0" y="0" width="720" height="716" fill="url(#paper)"/>
+
+  <!-- ===== Signed part ===== -->
+  <text x="48" y="40" font-size="16" font-weight="700" letter-spacing="0.6" fill="#2E5AA8">Signed part</text>
+  <rect x="36" y="52" width="648" height="310" rx="16" fill="#EAF6FB" opacity="0.6"/>
+
+  <g filter="url(#soft)">
+    <rect x="48" y="64" width="624" height="58" rx="12" fill="#FFFFFF" stroke="#3E8FBF" stroke-width="2.5"/>
+    <rect x="48" y="132" width="624" height="58" rx="12" fill="#FFFFFF" stroke="#3E8FBF" stroke-width="2.5"/>
+    <rect x="48" y="200" width="624" height="58" rx="12" fill="#FFFFFF" stroke="#3E8FBF" stroke-width="2.5"/>
+    <rect x="48" y="268" width="624" height="58" rx="12" fill="#FFFFFF" stroke="#3E8FBF" stroke-width="2.5"/>
+  </g>
+  <g font-family="'SFMono-Regular', Consolas, monospace" font-size="15.5" font-weight="700" fill="#2E5AA8">
+    <text x="68" y="89">RUNTIME_REPORT_PACKAGE_HEADER</text>
+    <text x="68" y="157">Nonce (32 bytes)</text>
+    <text x="68" y="225">RUNTIME_REPORT_DIGEST_HEADER</text>
+    <text x="68" y="293">RUNTIME_REPORT_DIGEST_HEADER</text>
+  </g>
+  <g font-size="15" fill="#2A2A35">
+    <text x="68" y="110">magic, sizes, and which reports are inside</text>
+    <text x="68" y="178">the challenge your server sent</text>
+    <text x="68" y="246">the SHA-512 hash of the driver report</text>
+    <text x="68" y="314">the SHA-512 hash of the hotpatch report</text>
+  </g>
+  <g fill="#2E5AA8">
+    <circle cx="76" cy="336" r="2.6"/>
+    <circle cx="76" cy="344" r="2.6"/>
+    <circle cx="76" cy="352" r="2.6"/>
+  </g>
+  <text x="94" y="349" font-size="15" fill="#6B6B7B">one digest header for each report in the package</text>
+
+  <!-- ===== Signature ===== -->
+  <g filter="url(#soft)">
+    <rect x="48" y="380" width="624" height="58" rx="12" fill="#FFF6E0" stroke="#FFB020" stroke-width="2.5"/>
+  </g>
+  <text x="68" y="405" font-family="'SFMono-Regular', Consolas, monospace" font-size="15.5" font-weight="700" fill="#8A6A10">Signature blob</text>
+  <text x="68" y="426" font-size="15" fill="#2A2A35">RSA-PSS over the signed part above</text>
+
+  <!-- ===== Authenticated part ===== -->
+  <text x="48" y="474" font-size="16" font-weight="700" letter-spacing="0.6" fill="#6B6B7B">Authenticated part</text>
+  <rect x="36" y="486" width="648" height="174" rx="16" fill="#2A2A35" opacity="0.05"/>
+
+  <g filter="url(#soft)">
+    <rect x="48" y="498" width="624" height="58" rx="12" fill="#FFFFFF" stroke="#2A2A35" stroke-width="2.5"/>
+    <rect x="48" y="566" width="624" height="58" rx="12" fill="#FFFFFF" stroke="#2A2A35" stroke-width="2.5"/>
+  </g>
+  <g font-family="'SFMono-Regular', Consolas, monospace" font-size="15.5" font-weight="700" fill="#2A2A35">
+    <text x="68" y="523">RUNTIME_REPORT_HEADER + driver report</text>
+    <text x="68" y="591">RUNTIME_REPORT_HEADER + hotpatch report</text>
+  </g>
+  <g font-size="15" fill="#2A2A35">
+    <text x="68" y="544">must hash to its digest header</text>
+    <text x="68" y="612">must hash to its digest header</text>
+  </g>
+  <g fill="#2A2A35">
+    <circle cx="76" cy="634" r="2.6"/>
+    <circle cx="76" cy="642" r="2.6"/>
+    <circle cx="76" cy="650" r="2.6"/>
+  </g>
+  <text x="94" y="647" font-size="15" fill="#6B6B7B">any other reports you asked for</text>
+
+  <!-- ===== Each digest header points at its own report ===== -->
+  <g fill="none" stroke="#2A2A35" stroke-width="2.5">
+    <path d="M48,229 H16 V527 H40" marker-end="url(#am)"/>
+    <path d="M672,297 H704 V595 H680" marker-end="url(#am)"/>
+  </g>
+
+  <text x="360" y="694" text-anchor="middle" font-size="15" fill="#6B6B7B">The signature covers the signed part. Each report is tied to it by its digest.</text>
+</svg>

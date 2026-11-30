@@ -11,12 +11,12 @@ planned:
     blurb: The problem, why existing attestation doesn't solve it, and a first look at the report.
   - series_part: 2
     title: The API and the package
-    blurb: How to call the API, what comes back field by field, and how to pull the reports out in code.
+    blurb: How to call the API, and what's in the package that comes back, field by field.
   - series_part: 3
-    title: Trusting and checking a report
-    blurb: Why a compromised kernel can't forge a report, how your server comes to trust the signing key, and what it has to verify.
+    title: The chain of trust
+    blurb: How your server gets the public half of the signing key from the machine's boot logs, verifies that those logs came from a genuine TPM, and then verifies the signature, the nonce and the report digests.
   - series_part: 5
-    title: The driver report
+    title: The Secure Driver Report
     blurb: The drivers the machine has loaded, with the image hash and signer of each one.
 ---
 
