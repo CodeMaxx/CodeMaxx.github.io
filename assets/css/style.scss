@@ -199,6 +199,21 @@ $tn-max: 1140px;
   color: var(--accent-1);
 }
 
+#topbar :is(a, button):focus-visible,
+#topbar #search:focus-within {
+  outline: 2px solid var(--accent-1);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+/* Keep the search ring inside the mobile top bar. */
+#topbar #search:focus-within {
+  outline-offset: -1px;
+}
+/* The selected item has a blue fill, so draw its ring on the menu background. */
+#topbar .dropdown-item:focus-visible {
+  outline-offset: 1px;
+}
+
 /* Show only the icon for the active mode (the base theme scopes this to
    #sidebar; re-scope it to the top-nav toggle so it reads as one clean
    button). */
@@ -1162,6 +1177,9 @@ div[class^='language-'] .code-header {
   #topbar {
     flex-wrap: wrap;
     padding: 0 1rem;
+  }
+  #topbar :is(a, button):focus-visible {
+    outline-offset: -2px;
   }
   .tn-nav {
     margin-left: 0;
