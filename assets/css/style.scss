@@ -45,6 +45,7 @@
   --accent-2: #4f3ff0; // indigo
   --accent-grad: linear-gradient(120deg, #1d7bf5 0%, #4f3ff0 100%);
   --accent-soft: rgba(79, 63, 240, 0.12);
+  --focus-ring: 2px solid var(--accent-1);
   /* Darker than --accent-grad, which goes too light for white text in dark
      mode. White text on this is >= 4.5:1 in both themes. */
   --accent-grad-strong: linear-gradient(120deg, #1667cf 0%, #4f3ff0 100%);
@@ -199,10 +200,17 @@ $tn-max: 1140px;
   color: var(--accent-1);
 }
 
-#topbar :is(a, button):focus-visible,
-#topbar #search:focus-within {
-  outline: 2px solid var(--accent-1);
+/* Listing cards draw the ring around the entire card instead of the title. */
+#main-wrapper :is(a, button, summary):focus-visible:not(:where(.card-title-link)),
+#main-wrapper iframe.embed-video:focus-within,
+.skip-link:focus-visible,
+#topbar #search:focus-within,
+.notfound-search:focus-within {
+  outline: var(--focus-ring);
   outline-offset: 2px;
+}
+#main-wrapper :is(.btn, .btn-close):focus-visible,
+#topbar #search:focus-within {
   box-shadow: none;
 }
 /* Keep the search ring inside the mobile top bar. */
@@ -613,11 +621,18 @@ div[class^='language-'] .code-header {
 .code-header button:not([timeout]):hover i {
   color: var(--accent-1) !important;
 }
-/* `.highlight` gets tabindex=0 (refactor-content.html) so wide code scrolls via
-   keyboard; show a focus ring inside the clipped container. */
-.highlight:focus-visible {
-  outline: 2px solid var(--accent-1);
+/* Keep rings visible inside clipped code, series, and Contents containers. */
+.highlight:focus-visible,
+#main-wrapper :is(
+  .code-header button,
+  .series-box > summary,
+  .series-box-hub,
+  .toc-link
+):focus-visible {
   outline-offset: -2px;
+}
+.highlight:focus-visible {
+  outline: var(--focus-ring);
 }
 
 /* ---------- Tags index + Archives pages ---------- */
@@ -1111,7 +1126,7 @@ div[class^='language-'] .code-header {
 /* Visible confirmation for keyboard users that the skip landed on the content
    (keyboard-only via :focus-visible, so a mouse click never shows it). */
 #main-content:focus-visible {
-  outline: 2px solid var(--accent-1);
+  outline: var(--focus-ring);
   outline-offset: -3px;
   border-radius: 8px;
 }
@@ -1610,6 +1625,11 @@ div[class^='language-'] .code-header {
        scroll on phones). Clip horizontally without creating a scroll box. */
     overflow-x: clip;
 
+    /* The centered gradient button has room for a ring outside its fill. */
+    #main-wrapper & a:focus-visible:not(:where(.feature-more-btn)) {
+      outline-offset: -2px;
+    }
+
     .landing-hero {
       /* minmax(0, 1fr) lets the single column shrink below its content width
          (grid children default to min-width:auto), preventing the H1/kicker
@@ -1727,10 +1747,6 @@ div[class^='language-'] .code-header {
   transform: translateY(-2px);
   box-shadow: 0 12px 30px var(--accent-soft);
 }
-.notfound-home:focus-visible {
-  outline: 2px solid var(--accent-1);
-  outline-offset: 3px;
-}
 
 /* Search box — a styled entry point that opens the site-wide search overlay. */
 .notfound-search {
@@ -1800,10 +1816,6 @@ div[class^='language-'] .code-header {
   background: var(--accent-grad-strong);
   border-color: transparent;
   box-shadow: 0 8px 20px var(--accent-soft);
-}
-.notfound-links a:focus-visible {
-  outline: 2px solid var(--accent-1);
-  outline-offset: 3px;
 }
 .notfound-links a i {
   font-size: 0.9em;
@@ -1908,7 +1920,7 @@ a.card-series:focus-visible .card-series-name {
   outline: none;
 }
 .card-title-link:focus-visible::after {
-  outline: 2px solid var(--accent-1);
+  outline: var(--focus-ring);
   outline-offset: 2px;
 }
 #post-list a.card-series,
