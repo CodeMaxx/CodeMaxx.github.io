@@ -6,8 +6,9 @@ layout: null
 {%- comment -%}
   Replaces the sitemap that jekyll-sitemap would generate. That one also lists
   every tag page and the course demo under assets/, and stamps tab pages,
-  series pages and PDFs with the build time. Only a post knows when it last
-  changed, so only posts get a lastmod.
+  series pages and PDFs with the build time. A post knows when it last changed,
+  and a listing page changes when its newest post is published. Nothing else
+  gets a lastmod.
 {%- endcomment -%}
 {%- assign items = site.documents | concat: site.html_pages
   | where_exp: 'item', 'item.sitemap != false'
@@ -19,6 +20,10 @@ layout: null
     <loc>{{ item.url | absolute_url | xml_escape }}</loc>
     {%- if item.collection == 'posts' %}
     <lastmod>{{ item.last_modified_at | default: item.date | date_to_xmlschema }}</lastmod>
+    {%- elsif item.list_source %}
+      {%- assign flag = item.list_source | replace: 'writeups', 'writeup' %}
+      {%- assign newest = site.posts | where: flag, true | first %}
+    <lastmod>{{ newest.date | date_to_xmlschema }}</lastmod>
     {%- endif %}
   </url>
 {%- endfor %}
