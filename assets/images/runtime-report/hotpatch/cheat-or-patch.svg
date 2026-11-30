@@ -79,5 +79,5 @@
   <text x="149" y="413" text-anchor="middle" font-size="13.5" fill="#2A2A35">no signed patch explains it,</text>
   <text x="149" y="432" text-anchor="middle" font-size="13.5" fill="#2A2A35">definitely suspicious</text>
 
-  <text x="480" y="486" text-anchor="middle" font-size="13" fill="#8A8A98">The report turns an ambiguous signal into a decidable one.</text>
+  <text x="480" y="486" text-anchor="middle" font-size="13" fill="#6B6B7B">The report turns an ambiguous signal into a decidable one.</text>
 </svg>

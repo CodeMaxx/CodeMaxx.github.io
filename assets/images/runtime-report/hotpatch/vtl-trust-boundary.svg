@@ -67,5 +67,5 @@
   <text x="170" y="337" text-anchor="middle" font-size="14.5" font-weight="700" fill="#2A2A35">Verify the signature,</text>
   <text x="170" y="359" text-anchor="middle" font-size="14.5" font-weight="700" fill="#2A2A35">then read the report</text>
 
-  <text x="480" y="428" text-anchor="middle" font-size="13" fill="#8A8A98">A compromised VTL0 kernel cannot forge or alter what VTL1 signs.</text>
+  <text x="480" y="428" text-anchor="middle" font-size="13" fill="#6B6B7B">A compromised VTL0 kernel cannot forge or alter what VTL1 signs.</text>
 </svg>
