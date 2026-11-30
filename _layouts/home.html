@@ -34,8 +34,8 @@ refactor: true
 <div class="listing">
   <header class="listing-header">
     <h1 class="listing-title">{{ page.title }}</h1>
-    {% if page.subtitle %}
-      <p class="listing-subtitle">{{ page.subtitle }}</p>
+    {% if page.description %}
+      <p class="listing-subtitle">{{ page.description }}</p>
     {% endif %}
     {% assign post_count = posts | size %}
     <p class="listing-count">{{ post_count }} post{% unless post_count == 1 %}s{% endunless %}</p>
