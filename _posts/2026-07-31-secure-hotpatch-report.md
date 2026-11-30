@@ -1,5 +1,5 @@
 ---
-title: "Patch or attack? Inside the Windows Secure Hotpatch Report"
+title: "Patch or Attack? Inside the Windows Secure Hotpatch Report"
 layout: post
 date: 2026-07-31 08:00
 last_modified_at: 2026-09-14

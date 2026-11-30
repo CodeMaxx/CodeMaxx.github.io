@@ -1,5 +1,5 @@
 ---
-title: "Can you trust a hacked PC? An intro to Windows Runtime Attestation"
+title: "Can You Trust a Hacked PC? An Intro to Windows Runtime Attestation"
 layout: post
 date: 2026-11-26 01:00
 image:
