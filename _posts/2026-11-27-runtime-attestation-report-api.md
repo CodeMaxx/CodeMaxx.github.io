@@ -1,5 +1,5 @@
 ---
-title: "What's in the package? Calling the Windows Runtime Attestation API"
+title: "What's in the Package? Calling the Windows Runtime Attestation API"
 layout: post
 date: 2026-11-27 01:00
 image:
