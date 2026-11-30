@@ -186,12 +186,17 @@ defaults:
     values:
       layout: page
       permalink: /:title/
+      # Not an article: see the date note in _includes/head.html.
+      seo:
+        type: WebPage
   - scope:
       path: ""
       type: series
     values:
       layout: series
       permalink: /series/:name/
+      seo:
+        type: WebPage
 
 sass:
   style: compressed
