@@ -48,6 +48,7 @@
   /* Darker than --accent-grad, which goes too light for white text in dark
      mode. White text on this is >= 4.5:1 in both themes. */
   --accent-grad-strong: linear-gradient(120deg, #1667cf 0%, #4f3ff0 100%);
+  --tag-count-color: #1667cf;
   /* Filled tag-pill hover: darker than --accent-1 so white text meets WCAG AA
      (white on #1565c0 ~= 5.7:1; --accent-1 #1d7bf5 was only ~4:1). */
   --tag-hover-bg: #1565c0;
@@ -58,6 +59,7 @@ html[data-bs-theme='dark'] {
   --accent-2: #7d6bff;
   --accent-grad: linear-gradient(120deg, #4aa2ff 0%, #7d6bff 100%);
   --accent-soft: rgba(125, 107, 255, 0.16);
+  --tag-count-color: var(--accent-1);
   --tag-hover-bg: #2668cc;
 }
 
@@ -658,12 +660,11 @@ div[class^='language-'] .code-header {
   color: #fff !important;
 }
 #tags .tag span {
-  color: inherit !important;
-  opacity: 0.7;
+  color: var(--tag-count-color) !important;
 }
 #tags .tag:hover span,
 #tags .tag:focus-visible span {
-  opacity: 1;
+  color: inherit !important;
 }
 @media (max-width: 991px) {
   #tags {
