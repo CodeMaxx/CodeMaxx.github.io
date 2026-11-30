@@ -26,6 +26,7 @@ const IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.gif', '.svg']);
 // N.B. sharp's `effort` option implicitly sets `palette: true`, which is how
 // PNGs end up quantised even though no palette option is passed.
 const LOSSLESS_PNGS = [
+    'assets/images/runtime-report/api-package/hero-api-package.png',
     'assets/images/runtime-report/hotpatch/hero-hotpatch.png',
     'assets/images/runtime-report/intro/hero-intro.png',
 ];

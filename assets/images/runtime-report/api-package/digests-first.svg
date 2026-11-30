@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 490" width="720" height="490" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Send the signed part first, and a report only when its digest changed</title>
+  <desc id="d">Three messages between your app and your server. First, the app sends only the signed part and the signature, 464 bytes in the example. The server verifies the signature, then compares each digest with the one it saved from the last check: the driver report's digest changed, and the hotpatch report's digest is the same as before. Second, the server asks for the driver report only. Third, the app sends the driver report, and the server hashes it and checks it against its digest header. The hotpatch report is not sent again.</desc>
+
+  <defs>
+    <filter id="soft" x="-10%" y="-30%" width="120%" height="170%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#2A2A35" flood-opacity="0.18"/>
+    </filter>
+    <pattern id="paper" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#2A2A35" fill-opacity="0.05"/>
+    </pattern>
+    <marker id="am" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0.5 L10,5 L0,9.5 Z" fill="#2A2A35"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="490" fill="#FBF7F1"/>
+  <rect x="0" y="0" width="720" height="490" fill="url(#paper)"/>
+
+  <!-- ===== Lifelines ===== -->
+  <g stroke="#2A2A35" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="4 6">
+    <line x1="109" y1="70" x2="109" y2="442"/>
+    <line x1="611" y1="70" x2="611" y2="442"/>
+  </g>
+
+  <!-- ===== The two sides ===== -->
+  <g filter="url(#soft)">
+    <rect x="24" y="24" width="170" height="46" rx="12" fill="#FFFFFF" stroke="#2A2A35" stroke-width="2.5"/>
+    <rect x="526" y="24" width="170" height="46" rx="12" fill="#EAF6FB" stroke="#3E8FBF" stroke-width="2.5"/>
+  </g>
+  <text x="109" y="53" text-anchor="middle" font-size="17" font-weight="700" fill="#2A2A35">Your app</text>
+  <text x="611" y="53" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5AA8">Your server</text>
+
+  <!-- ===== 1. Signed part and signature ===== -->
+  <text x="360" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="#2A2A35">1. Signed part + signature</text>
+  <line x1="115" y1="118" x2="603" y2="118" stroke="#2A2A35" stroke-width="2.5" marker-end="url(#am)"/>
+  <text x="360" y="142" text-anchor="middle" font-size="15" fill="#6B6B7B">464 bytes in the example above</text>
+
+  <!-- ===== The server's check ===== -->
+  <g filter="url(#soft)">
+    <rect x="292" y="162" width="404" height="126" rx="12" fill="#FFFFFF" stroke="#3E8FBF" stroke-width="2.5"/>
+  </g>
+  <text x="312" y="188" font-size="15" fill="#2A2A35">Verify the signature. Then compare each digest</text>
+  <text x="312" y="209" font-size="15" fill="#2A2A35">with the one saved from the last check:</text>
+
+  <text x="312" y="240" font-family="'SFMono-Regular', Consolas, monospace" font-size="15" font-weight="700" fill="#2A2A35">driver report</text>
+  <rect x="520" y="222" width="156" height="26" rx="13" fill="#FFF6E0" stroke="#FFB020" stroke-width="2"/>
+  <text x="598" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#8A6A10">changed</text>
+
+  <text x="312" y="273" font-family="'SFMono-Regular', Consolas, monospace" font-size="15" font-weight="700" fill="#2A2A35">hotpatch report</text>
+  <rect x="520" y="255" width="156" height="26" rx="13" fill="#E8F6EC" stroke="#2E9E5B" stroke-width="2"/>
+  <text x="598" y="273" text-anchor="middle" font-size="15" font-weight="700" fill="#2E7D4F">same as before</text>
+
+  <!-- ===== 2. The server asks for one report ===== -->
+  <text x="360" y="322" text-anchor="middle" font-size="16" font-weight="700" fill="#2A2A35">2. Asks for the driver report only</text>
+  <line x1="605" y1="336" x2="117" y2="336" stroke="#2A2A35" stroke-width="2.5" marker-end="url(#am)"/>
+  <text x="360" y="360" text-anchor="middle" font-size="15" fill="#6B6B7B">the one report whose digest changed</text>
+
+  <!-- ===== 3. The app sends that report ===== -->
+  <text x="360" y="396" text-anchor="middle" font-size="16" font-weight="700" fill="#2A2A35">3. Driver report</text>
+  <line x1="115" y1="410" x2="603" y2="410" stroke="#2A2A35" stroke-width="2.5" marker-end="url(#am)"/>
+  <text x="360" y="434" text-anchor="middle" font-size="15" fill="#6B6B7B">hashed and checked against its digest header</text>
+
+  <text x="360" y="470" text-anchor="middle" font-size="15" fill="#6B6B7B">The hotpatch report is not sent again. Its digest shows it hasn't changed.</text>
+</svg>

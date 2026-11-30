@@ -134,17 +134,14 @@ In each case the report supplies the facts, and the software still decides what 
 
 ## What's next
 
-In Part 2 (coming soon), we'll call `GetRuntimeAttestationReport` and go through the package it returns field by field, with code from the [companion sample](https://github.com/CodeMaxx/windows-runtime-attestation-report){: target="_blank" rel="noopener" }.
+In [Part 2](/runtime-attestation-report-api/), we'll call `GetRuntimeAttestationReport` and go through the package it returns field by field, with code from the [companion sample](https://github.com/CodeMaxx/windows-runtime-attestation-report){: target="_blank" rel="noopener" }.
 
 After that, the series continues with:
 
-- **Part 3: trusting and checking a report** (coming soon). Why a kernel the attacker controls can't forge a report, how your server comes to trust the signing key, and what it has to verify.
+- **Part 3: the chain of trust** (coming soon). How your server gets the public half of the signing key from the machine's boot logs, verifies that those logs came from a genuine TPM, and then verifies the signature, the nonce and the report digests.
 
 - **[Part 4: the Secure Hotpatch Report](/secure-hotpatch-report/).** How to tell a Microsoft hotpatch from a malicious hook.
 
-- **Part 5: the driver report** (coming soon). Which drivers a machine has loaded, with the image hash and signer of each one.
+- **Part 5: the Secure Driver Report** (coming soon). Which drivers a machine has loaded, with the image hash and signer of each one.
 
 Thank you for reading! If something here is unclear, or you spot a mistake, let me know in the comments. I'd love to hear from you. :)
-
-> Just want the API reference? The Learn page for [`GetRuntimeAttestationReport`](https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getruntimeattestationreport){: target="_blank" rel="noopener" } has the function parameters and the package layout.
-{: .prompt-tip }
