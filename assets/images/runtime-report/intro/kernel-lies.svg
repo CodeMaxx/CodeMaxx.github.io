@@ -44,5 +44,5 @@
   <text x="556" y="214" text-anchor="middle" font-size="15.5" fill="#6B6B7B">facts + a signature</text>
   <text x="534" y="272" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5AA8">the attacker can't forge this</text>
 
-  <text x="360" y="344" text-anchor="middle" font-size="15" fill="#8A8A98">The Secure Kernel signs its answer so your server can verify it.</text>
+  <text x="360" y="344" text-anchor="middle" font-size="15" fill="#6B6B7B">The Secure Kernel signs its answer so your server can verify it.</text>
 </svg>
