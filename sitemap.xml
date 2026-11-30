@@ -1,0 +1,31 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- comment -%}
+  Replaces the sitemap that jekyll-sitemap would generate. That one also lists
+  every tag page and the course demo under assets/, and stamps tab pages,
+  series pages and PDFs with the build time. Only a post knows when it last
+  changed, so only posts get a lastmod.
+{%- endcomment -%}
+{%- assign items = site.documents | concat: site.html_pages
+  | where_exp: 'item', 'item.sitemap != false'
+  | where_exp: 'item', 'item.type != "tag"'
+  | where_exp: 'item', 'item.url != "/404.html"'
+-%}
+{%- for item in items %}
+  <url>
+    <loc>{{ item.url | absolute_url | xml_escape }}</loc>
+    {%- if item.collection == 'posts' %}
+    <lastmod>{{ item.last_modified_at | default: item.date | date_to_xmlschema }}</lastmod>
+    {%- endif %}
+  </url>
+{%- endfor %}
+{%- assign pdfs = site.static_files | where: 'extname', '.pdf' -%}
+{%- for pdf in pdfs %}
+  <url>
+    <loc>{{ pdf.path | absolute_url | xml_escape }}</loc>
+  </url>
+{%- endfor %}
+</urlset>
