@@ -81,7 +81,7 @@ That is the right evidence if you need to know that your code is running untouch
 
 ## The Windows Runtime Attestation Report
 
-None of those three tells a server about the state of a running Windows kernel *right now*, in a form that kernel can't rewrite. The Runtime Attestation Report is built for that gap. A single Win32 API, [`GetRuntimeAttestationReport`](https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getruntimeattestationreport){: target="_blank" rel="noopener" }, introduced in Windows 11 version 25H2, returns a package of facts about the machine as it is at the moment of the call. That is where the "runtime" in the name comes from.
+None of those three tells a server about the state of a running Windows kernel *right now*, in a form that kernel can't rewrite. The Runtime Attestation Report is built for that gap. A single Win32 API, [`GetRuntimeAttestationReport`](/runtime-attestation-report-api/), introduced in Windows 11 version 25H2, returns a package of facts about the machine as it is at the moment of the call. That is where the "runtime" in the name comes from.
 
 The normal kernel doesn't produce or sign that package. On a machine with [Virtualization Based Security](https://learn.microsoft.com/windows-hardware/design/device-experiences/oem-vbs){: target="_blank" rel="noopener" } enabled, Windows runs a second, much smaller kernel called the Secure Kernel, and the hypervisor isolates it from the normal one. The Secure Kernel signs every package with a key the normal kernel never sees, so even a fully compromised normal kernel can't forge that signature.
 
