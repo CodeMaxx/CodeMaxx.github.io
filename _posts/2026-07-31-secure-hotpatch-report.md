@@ -111,11 +111,11 @@ All code in this walkthrough is available in the companion [sample repository on
 
 #### Build requirements
 
-- **Windows SDK 10.0.29648**, available through [`Microsoft.Windows.SDK.CPP` 10.0.29648.1000-preview](https://www.nuget.org/packages/Microsoft.Windows.SDK.CPP/10.0.29648.1000-preview){: target="_blank" rel="noopener" } NuGet package.
+- **Windows SDK 10.0.29648**, available through the [`Microsoft.Windows.SDK.CPP` 10.0.29648.1000-preview](https://www.nuget.org/packages/Microsoft.Windows.SDK.CPP/10.0.29648.1000-preview){: target="_blank" rel="noopener" } NuGet package. That package holds the headers.
 
 - Ensure `NTDDI_VERSION >= NTDDI_WIN11_GE` is set in your build configuration.
 
-- Link against **`onecore.lib`** for the API export.
+- Link against **`onecore.lib`** for the API export. The import libraries are in the `Microsoft.Windows.SDK.CPP.x64` and `Microsoft.Windows.SDK.CPP.arm64` NuGet packages, so add the one for your architecture as well.
 
 #### Runtime requirements
 
