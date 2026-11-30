@@ -13,11 +13,49 @@ Akash Trehan (handle: theakashtrehan) is a senior engineer working on Windows ke
 ## About
 - [About Akash Trehan]({{ '/about/' | absolute_url }}): Background, focus areas, and how to get in touch.
 
-## Blog
-- [All posts]({{ '/blog/' | absolute_url }}): Full list of articles.
-- [Tags]({{ '/tags/' | absolute_url }}): Posts grouped by topic.
-- [Atom feed]({{ '/feed.xml' | absolute_url }}): Machine-readable feed of new posts.
-- [Sitemap]({{ '/sitemap.xml' | absolute_url }}): Full list of indexable URLs.
+## Series
+{%- comment -%}
+  Generated at build time so this file never goes stale. Series are listed
+  newest first, by the date of their latest post.
+{%- endcomment -%}
+{%- assign series_ids = '' | split: '' -%}
+{%- for post in site.posts -%}
+  {%- if post.series -%}
+    {%- unless series_ids contains post.series -%}
+      {%- assign series_ids = series_ids | push: post.series -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- for series_id in series_ids -%}
+  {%- assign series_doc = site.series | where: 'slug', series_id | first -%}
+  {%- if series_doc %}
+- [{{ series_doc.title }}]({{ series_doc.url | absolute_url }}): {{ series_doc.description | default: series_doc.excerpt | strip_html | strip_newlines | strip }}
+  {%- endif -%}
+{%- endfor -%}
+{%- comment -%}
+  The three post lists match the Blog, Projects and Write-ups pages.
+{%- endcomment -%}
+{%- assign list_keys = 'blog,projects,writeup' | split: ',' -%}
+{%- assign list_titles = 'Posts,Projects,Write-ups' | split: ',' -%}
+{%- assign sentence_ends = '.!?' -%}
+{%- for list_key in list_keys -%}
+  {%- assign list_posts = site.posts | where: list_key, true | where_exp: 'item', 'item.hidden != true' -%}
+  {%- if list_posts.size > 0 %}
+
+## {{ list_titles[forloop.index0] }}
+    {%- for post in list_posts -%}
+      {%- assign post_summary = post.description | strip_newlines | strip %}
+- [{{ post.title }}]({{ post.url | absolute_url }}): {{ post_summary }}
+      {%- if post.series and post.series_part -%}
+        {%- assign series_doc = site.series | where: 'slug', post.series | first -%}
+        {%- if series_doc -%}
+          {%- assign last_char = post_summary | slice: -1 -%}
+          {%- unless sentence_ends contains last_char -%}.{%- endunless %} Part {{ post.series_part }} of the {{ series_doc.title }} series.
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor %}
 
 ## Topics
 - Windows kernel internals and OS security
@@ -32,3 +70,11 @@ Akash Trehan (handle: theakashtrehan) is a senior engineer working on Windows ke
 - GitHub: https://github.com/CodeMaxx
 - X (Twitter): https://twitter.com/theakashtrehan
 - LinkedIn: https://www.linkedin.com/in/akash-trehan
+
+## Optional
+- [All posts]({{ '/blog/' | absolute_url }}): Full list of articles.
+- [Projects]({{ '/projects/' | absolute_url }}): Open-source contributions and side projects.
+- [Write-ups]({{ '/writeups/' | absolute_url }}): CTF challenge walkthroughs.
+- [Tags]({{ '/tags/' | absolute_url }}): Posts grouped by topic.
+- [Atom feed]({{ '/feed.xml' | absolute_url }}): Machine-readable feed of new posts.
+- [Sitemap]({{ '/sitemap.xml' | absolute_url }}): Full list of indexable URLs.
