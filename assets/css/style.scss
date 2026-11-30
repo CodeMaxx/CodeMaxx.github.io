@@ -482,6 +482,13 @@ $tn-max: 1140px;
   font-size: 1.2rem;
 }
 
+/* ---------- Image captions ---------- */
+/* The theme hard-codes the caption grey, which is too dark to read on the dark
+   background. Use the muted text colour there instead. */
+html[data-bs-theme='dark'] :is(.content a.popup, .embed-video, .embed-audio) + em {
+  color: var(--text-muted-color);
+}
+
 /* ---------- Post reading measure ---------- */
 /* The default article column runs ~100 chars/line, which is too wide for
    comfortable prose. Constrain the article and its footer (Further Reading /
