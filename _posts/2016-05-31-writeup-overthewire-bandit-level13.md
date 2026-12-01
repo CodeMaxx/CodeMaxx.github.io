@@ -24,7 +24,7 @@ description: "Using an SSH private key to log in without a password"
 
 **Helpful reading:**
 
-- [SSH/OpenSSH/Keys](https://help.ubuntu.com/community/SSH/OpenSSH/Keys)
+- [SSH/OpenSSH/Keys](https://wiki.ubuntu.com/SSH/OpenSSH/Keys)
 
 ## Write-up
 
