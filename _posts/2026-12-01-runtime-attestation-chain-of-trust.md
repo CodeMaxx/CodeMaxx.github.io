@@ -156,7 +156,7 @@ An attacker can also block the machine from sending the package altogether. It's
 
 You now understand everything about the Windows Runtime Attestation Report framework: what the report is, how to get it, and how to trust it. The rest of the series dives deep into the reports that build on top of this framework:
 
-- **[Part 4: the Secure Hotpatch Report](/secure-hotpatch-report/).** How to tell a Microsoft hotpatch from a malicious hook.
+- **[Part 4: the Secure Hotpatch Report](/secure-hotpatch-report/).** How to tell a legitimate Windows hotpatch from kernel tampering, using a report signed in VTL1.
 
 - **Part 5: the Secure Driver Report** (coming soon). Which drivers a machine has loaded, with the image hash and signer of each one.
 

@@ -20,7 +20,7 @@ tags:
 blog: true
 series: runtime-attestation
 series_part: 4
-description: "How the Windows Secure Hotpatch Report uses VTL1 attestation to help anti-cheat and security tools tell legitimate hotpatches from kernel tampering."
+description: "How to tell a legitimate Windows hotpatch from kernel tampering, using a report signed in VTL1."
 ---
 
 Windows can now patch its own kernel while it's running. Not just the kernel, its drivers too. No reboot or app restart is required, the fix just goes live on a machine that's in the middle of active workloads. It's genuinely one of my favourite features in Windows.

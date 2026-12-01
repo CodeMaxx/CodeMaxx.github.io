@@ -134,13 +134,13 @@ In each case the report supplies the facts, and the software still decides what 
 
 ## What's next
 
-In [Part 2](/runtime-attestation-report-api/), we'll call `GetRuntimeAttestationReport` and go through the package it returns field by field, with code from the [companion sample](https://github.com/CodeMaxx/windows-runtime-attestation-report){: target="_blank" rel="noopener" }.
+In [Part 2](/runtime-attestation-report-api/), we'll see how to call the `GetRuntimeAttestationReport` API, and what's in the signed package it returns, field by field, with code from the [companion sample](https://github.com/CodeMaxx/windows-runtime-attestation-report){: target="_blank" rel="noopener" }.
 
 After that, the series continues with:
 
 - **[Part 3: the chain of trust](/runtime-attestation-chain-of-trust/).** How your server uses the TPM and the boot log to trust the Secure Kernel's public key, and then verifies a Windows Runtime Attestation Report with it.
 
-- **[Part 4: the Secure Hotpatch Report](/secure-hotpatch-report/).** How to tell a Microsoft hotpatch from a malicious hook.
+- **[Part 4: the Secure Hotpatch Report](/secure-hotpatch-report/).** How to tell a legitimate Windows hotpatch from kernel tampering, using a report signed in VTL1.
 
 - **Part 5: the Secure Driver Report** (coming soon). Which drivers a machine has loaded, with the image hash and signer of each one.
 
