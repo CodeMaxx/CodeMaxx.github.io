@@ -873,9 +873,12 @@ div[class^='language-'] .code-header {
 }
 
 /* Offset anchored headings for the sticky top nav (60px) so TOC / heading-anchor
-   jumps land the heading *below* the nav instead of hiding it behind it. */
+   jumps land the heading *below* the nav instead of hiding it behind it.
+   Jump instead of smooth-scrolling: a smooth scroll picks its stopping point
+   once, so it stops short when lazy-loaded figures above the heading load. */
 :root {
   scroll-padding-top: 4.75rem;
+  scroll-behavior: auto;
 }
 #core-wrapper h1[id],
 #core-wrapper h2[id],
