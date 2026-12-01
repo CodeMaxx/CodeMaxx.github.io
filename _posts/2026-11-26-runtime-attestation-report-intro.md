@@ -92,7 +92,7 @@ Here is the same question put to each kernel:
 ![On the left, a hacked normal kernel answers 'all clean' with a red warning. On the right, the Secure Kernel hands back a signed report the hacked kernel cannot forge.](/assets/images/runtime-report/intro/kernel-lies.svg){: .shadow }
 _Only the answer on the right carries a signature your server can check._
 
-> Measured boot still has a job here: it is how a server comes to trust the Secure Kernel's signing key, which Part 3 of the series covers.
+> Measured boot still has a job here: it is how a server comes to trust the Secure Kernel's signing key, which [Part 3](/runtime-attestation-chain-of-trust/) of the series covers.
 {: .prompt-info }
 
 ### What's in a package
@@ -138,7 +138,7 @@ In [Part 2](/runtime-attestation-report-api/), we'll call `GetRuntimeAttestation
 
 After that, the series continues with:
 
-- **Part 3: the chain of trust** (coming soon). How your server gets the public half of the signing key from the machine's boot logs, verifies that those logs came from a genuine TPM, and then verifies the signature, the nonce and the report digests.
+- **[Part 3: the chain of trust](/runtime-attestation-chain-of-trust/).** How your server uses the TPM and the boot log to trust the Secure Kernel's public key, and then verifies a Windows Runtime Attestation Report with it.
 
 - **[Part 4: the Secure Hotpatch Report](/secure-hotpatch-report/).** How to tell a Microsoft hotpatch from a malicious hook.
 

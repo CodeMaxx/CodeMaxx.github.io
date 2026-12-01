@@ -101,7 +101,7 @@ Here's all the background you need on how that works:
 ![The Secure Hotpatch Report crosses the VBS trust boundary: a VTL0 process sends a request and nonce; the Secure Kernel in VTL1 collects active hotpatch state, builds the package, and signs it with the IDKS private key; the signed package is returned to be verified and read.](/assets/images/runtime-report/hotpatch/vtl-trust-boundary.svg){: .shadow }
 _Your process asks with a nonce, the Secure Kernel answers and signs._
 
-(The API and the package layout are covered in [Part 2](/runtime-attestation-report-api/), and the chain of trust in Part 3, coming soon. This post focuses specifically on the hotpatch report.)
+(The API and the package layout are covered in [Part 2](/runtime-attestation-report-api/), and the chain of trust in [Part 3](/runtime-attestation-chain-of-trust/). This post focuses specifically on the hotpatch report.)
 
 ## Getting the hotpatch report
 
@@ -258,9 +258,3 @@ Full source code and build instructions are available on GitHub: [github.com/Cod
 The sample also prints the driver report, a signed inventory of the drivers loaded on the machine. That one gets its own deep dive later in this series.
 
 Thank you for reading! If something here is unclear, or you spot a mistake, let me know in the comments. I'd love to hear from you. :)
-
-> New to the series? Start with [Part 1](/runtime-attestation-report-intro/), the concept post. You can also grab the [sample repository](https://github.com/CodeMaxx/windows-runtime-attestation-report){: target="_blank" rel="noopener" } and try querying attestation state on your own test environments.
-{: .prompt-tip }
-
-> Note on post order: This article is Part 4 of my series. Because of multiple requests for details on the hotpatch attestation report, I am publishing this deep dive ahead of Parts 1 to 3 (the core Runtime Attestation Report architecture and report format posts). [Part 1](/runtime-attestation-report-intro/) and [Part 2](/runtime-attestation-report-api/) are now live, and Part 3 is coming shortly.
-{: .prompt-danger }
