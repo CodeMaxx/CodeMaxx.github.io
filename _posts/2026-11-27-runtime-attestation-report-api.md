@@ -298,7 +298,7 @@ In [Part 3](/runtime-attestation-chain-of-trust/), we'll go through the chain of
 
 After that, the series goes through the reports themselves:
 
-- **[Part 4: the Secure Hotpatch Report](/secure-hotpatch-report/).** How to tell a Microsoft hotpatch from a malicious hook.
+- **[Part 4: the Secure Hotpatch Report](/secure-hotpatch-report/).** How to tell a legitimate Windows hotpatch from kernel tampering, using a report signed in VTL1.
 
 - **Part 5: the Secure Driver Report** (coming soon). Which drivers a machine has loaded, with the image hash and signer of each one.
 
