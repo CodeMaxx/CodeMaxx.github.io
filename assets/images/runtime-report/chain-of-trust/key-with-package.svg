@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" width="720" height="448" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Why the public key can't be sent along with the package</title>
+  <desc id="d">A compromised machine generates its own key pair and signs a fake package with it. It sends the fake package to two servers. Server A uses the public key that came with the package, so verification succeeds, but only against the attacker's own public key, which proves nothing. Server B uses the Secure Kernel's public key, which it got through the chain of trust, so verification fails and the fake is rejected.</desc>
+
+  <defs>
+    <filter id="soft" x="-10%" y="-30%" width="120%" height="170%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#2A2A35" flood-opacity="0.18"/>
+    </filter>
+    <pattern id="paper" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#2A2A35" fill-opacity="0.05"/>
+    </pattern>
+    <marker id="am" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0.5 L10,5 L0,9.5 Z" fill="#2A2A35"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="448" fill="#FBF7F1"/>
+  <rect x="0" y="0" width="720" height="448" fill="url(#paper)"/>
+
+  <!-- ===== The compromised machine ===== -->
+  <g filter="url(#soft)">
+    <rect x="24" y="24" width="672" height="92" rx="12" fill="#FBDDD6" stroke="#C8402F" stroke-width="2.5"/>
+  </g>
+  <text x="360" y="53" text-anchor="middle" font-size="17" font-weight="700" fill="#2A2A35">A compromised machine</text>
+  <text x="360" y="78" text-anchor="middle" font-size="15" fill="#2A2A35">The attacker generates a key pair of their own and signs</text>
+  <text x="360" y="99" text-anchor="middle" font-size="15" fill="#2A2A35">a fake package with its private half.</text>
+
+  <!-- ===== What is sent to each server ===== -->
+  <line x1="120" y1="118" x2="120" y2="192" stroke="#2A2A35" stroke-width="2.5" marker-end="url(#am)"/>
+  <text x="136" y="150" font-size="15" font-weight="700" fill="#2A2A35">fake package</text>
+  <text x="136" y="171" font-size="15" font-weight="700" fill="#C8402F">+ the attacker's public key</text>
+
+  <line x1="468" y1="118" x2="468" y2="192" stroke="#2A2A35" stroke-width="2.5" marker-end="url(#am)"/>
+  <text x="484" y="160" font-size="15" font-weight="700" fill="#2A2A35">fake package</text>
+
+  <!-- ===== The two servers ===== -->
+  <g filter="url(#soft)">
+    <rect x="24" y="198" width="324" height="100" rx="12" fill="#FFFFFF" stroke="#2A2A35" stroke-width="2.5"/>
+    <rect x="372" y="198" width="324" height="100" rx="12" fill="#EAF6FB" stroke="#3E8FBF" stroke-width="2.5"/>
+  </g>
+  <text x="186" y="228" text-anchor="middle" font-size="17" font-weight="700" fill="#2A2A35">Server A</text>
+  <text x="186" y="254" text-anchor="middle" font-size="15" fill="#2A2A35">Uses the public key that came</text>
+  <text x="186" y="275" text-anchor="middle" font-size="15" fill="#2A2A35">with the package.</text>
+
+  <text x="534" y="228" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5AA8">Server B</text>
+  <text x="534" y="254" text-anchor="middle" font-size="15" fill="#2A2A35">Uses the Secure Kernel's public key,</text>
+  <text x="534" y="275" text-anchor="middle" font-size="15" fill="#2A2A35">which it got through the chain of trust.</text>
+
+  <!-- ===== The outcomes ===== -->
+  <line x1="186" y1="300" x2="186" y2="328" stroke="#2A2A35" stroke-width="2.5" marker-end="url(#am)"/>
+  <line x1="534" y1="300" x2="534" y2="328" stroke="#2A2A35" stroke-width="2.5" marker-end="url(#am)"/>
+
+  <rect x="76" y="334" width="220" height="36" rx="18" fill="#FBDDD6" stroke="#C8402F" stroke-width="2"/>
+  <text x="186" y="358" text-anchor="middle" font-size="16" font-weight="700" fill="#A93325">Verification succeeds</text>
+  <text x="186" y="398" text-anchor="middle" font-size="15" fill="#2A2A35">The package was checked against the</text>
+  <text x="186" y="419" text-anchor="middle" font-size="15" fill="#2A2A35">attacker's own public key. It proves nothing.</text>
+
+  <rect x="424" y="334" width="220" height="36" rx="18" fill="#E8F6EC" stroke="#2E9E5B" stroke-width="2"/>
+  <text x="534" y="358" text-anchor="middle" font-size="16" font-weight="700" fill="#2E7D4F">Verification fails</text>
+  <text x="534" y="398" text-anchor="middle" font-size="15" fill="#2A2A35">The attacker doesn't have the matching</text>
+  <text x="534" y="419" text-anchor="middle" font-size="15" fill="#2A2A35">private key. The fake is rejected.</text>
+</svg>

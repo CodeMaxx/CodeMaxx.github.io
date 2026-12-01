@@ -12,9 +12,6 @@ planned:
   - series_part: 2
     title: The API and the Package
     blurb: How to call the API, and what's in the package that comes back, field by field.
-  - series_part: 3
-    title: The Chain of Trust
-    blurb: How your server gets the public half of the signing key from the machine's boot logs, verifies that those logs came from a genuine TPM, and then verifies the signature, the nonce and the report digests.
   - series_part: 5
     title: The Secure Driver Report
     blurb: The drivers the machine has loaded, with the image hash and signer of each one.

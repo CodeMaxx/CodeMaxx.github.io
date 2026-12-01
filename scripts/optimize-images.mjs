@@ -27,6 +27,7 @@ const IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.gif', '.svg']);
 // PNGs end up quantised even though no palette option is passed.
 const LOSSLESS_PNGS = [
     'assets/images/runtime-report/api-package/hero-api-package.png',
+    'assets/images/runtime-report/chain-of-trust/hero-chain-of-trust.png',
     'assets/images/runtime-report/hotpatch/hero-hotpatch.png',
     'assets/images/runtime-report/intro/hero-intro.png',
 ];

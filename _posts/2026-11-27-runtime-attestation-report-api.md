@@ -236,7 +236,7 @@ The signature comes after the last digest header. It covers the whole signed par
 
 - **PSS** (Probabilistic Signature Scheme) is how the hash is padded before RSA is applied. It mixes in random bytes, so two signatures over the same data are different, and both are valid. PSS needs a hash function for its own steps too, and that is also SHA-512.
 
-`SignatureSize` gives its size. With the current scheme that is always 256 bytes, because an RSA signature is as long as its key and the key is 2048 bits in this case. A future scheme can have a different size, so read the field instead of assuming 256. Part 3 of the series covers how your server verifies the signature, and how it comes to trust the key.
+`SignatureSize` gives its size. With the current scheme that is always 256 bytes, because an RSA signature is as long as its key and the key is 2048 bits in this case. A future scheme can have a different size, so read the field instead of assuming 256. [Part 3](/runtime-attestation-chain-of-trust/) of the series covers how your server verifies the signature, and how it comes to trust the key.
 
 ## The authenticated part
 
@@ -294,7 +294,7 @@ The sample builds for x64 and ARM64. It has no third-party dependencies beyond t
 
 ## What's next
 
-In Part 3 (coming soon), we'll go through the chain of trust from end to end: how your server gets the public half of the signing key from the machine's boot logs, how it verifies that those logs came from a genuine TPM, and how it then verifies the signature, the nonce and the report digests.
+In [Part 3](/runtime-attestation-chain-of-trust/), we'll go through the chain of trust from end to end: how your server uses the TPM and the boot log to trust the Secure Kernel's public key, and then verifies a Windows Runtime Attestation Report with it.
 
 After that, the series goes through the reports themselves:
 

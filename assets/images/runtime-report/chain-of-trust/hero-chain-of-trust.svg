@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="th dh">
+  <title id="th">Windows Runtime Attestation Report, PART 3: Whose key is it anyway?</title>
+  <desc id="dh">Part 3 of the Windows Runtime Attestation Report series. The large question "Whose key is it anyway?" sits above the post title, "The chain of trust". Below, a chain of five steps runs from left to right: the TPM, the quote and the boot log in blue, the key in amber, and the package in green.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101216"/>
+      <stop offset="1" stop-color="#292e37"/>
+    </linearGradient>
+    <radialGradient id="blueGlow" cx="0.22" cy="0.42" r="0.58">
+      <stop offset="0" stop-color="#4da3ff" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#4da3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amberGlow" cx="0.78" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#ffc33d" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffc33d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="strokeFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b4554" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#3b4554" stop-opacity="1"/>
+      <stop offset="1" stop-color="#3b4554" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="headlineGlow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="step" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0.5 L10,5 L0,9.5 Z" fill="#9aa8b8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="630" fill="url(#blueGlow)"/>
+  <rect x="0" y="0" width="1200" height="630" fill="url(#amberGlow)"/>
+
+  <!-- series eyebrow: metadata, deliberately quiet -->
+  <text x="600" y="100" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="2.6"><tspan fill="#a8d8ff">WINDOWS RUNTIME ATTESTATION REPORT</tspan><tspan dx="14" fill="#55637a">&#183;</tspan><tspan dx="14" fill="#ffd166">PART 3</tspan></text>
+  <rect x="440" y="128" width="320" height="2" fill="url(#strokeFade)"/>
+
+  <!-- thumbnail hook -->
+  <text x="600" y="258" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-size="66" font-weight="900" letter-spacing="-1" filter="url(#headlineGlow)"><tspan fill="#ffffff">WHOSE</tspan><tspan dx="22" fill="#ffc33d">KEY</tspan><tspan dx="22" fill="#ffffff">IS IT ANYWAY?</tspan></text>
+
+  <!-- post title -->
+  <text x="600" y="350" text-anchor="middle" font-size="42" font-weight="700" fill="#f4f6f8" letter-spacing="1.6">THE CHAIN OF TRUST</text>
+
+  <!-- the chain, step by step -->
+  <text x="600" y="432" text-anchor="middle" font-size="20" font-weight="600" fill="#9aa8b8" font-family="'SFMono-Regular', Consolas, monospace" letter-spacing="1.6">FROM THE TPM TO THE REPORT</text>
+  <g font-family="'SFMono-Regular', Consolas, monospace" font-size="26" font-weight="700" text-anchor="middle" letter-spacing="1">
+    <g fill="#a8d8ff">
+      <rect x="100" y="456" width="130" height="64" rx="8"/>
+      <rect x="275" y="456" width="160" height="64" rx="8"/>
+      <rect x="480" y="456" width="210" height="64" rx="8"/>
+    </g>
+    <rect x="735" y="456" width="130" height="64" rx="8" fill="#ffc33d" filter="url(#headlineGlow)"/>
+    <rect x="910" y="456" width="190" height="64" rx="8" fill="#68e38e"/>
+    <g stroke="#9aa8b8" stroke-width="3.5">
+      <line x1="238" y1="488" x2="265" y2="488" marker-end="url(#step)"/>
+      <line x1="443" y1="488" x2="470" y2="488" marker-end="url(#step)"/>
+      <line x1="698" y1="488" x2="725" y2="488" marker-end="url(#step)"/>
+      <line x1="873" y1="488" x2="900" y2="488" marker-end="url(#step)"/>
+    </g>
+    <g fill="#101216">
+      <text x="165" y="497">TPM</text>
+      <text x="355" y="497">QUOTE</text>
+      <text x="585" y="497">BOOT LOG</text>
+      <text x="800" y="497">KEY</text>
+      <text x="1005" y="497">PACKAGE</text>
+    </g>
+  </g>
+  <rect x="267" y="546" width="666" height="2" fill="url(#strokeFade)"/>
+</svg>

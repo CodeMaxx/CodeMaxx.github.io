@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 762" width="720" height="762" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">The chain of trust, one step per row, with what each step proves</title>
+  <desc id="d">Nine rows from top to bottom, each a step in the chain and what it proves. The manufacturer's certificate: the endorsement key belongs to a genuine TPM. The attestation key: it is in the same TPM as that endorsement key. The quote: the PCR values and your nonce, signed with that key. The boot log: replaying it gives the PCR values in the quote. The signing key's public half: it is in the log, and the log shows a boot you trust. The package signature: the Secure Kernel signed the header, nonce and digests. The nonce: the package was made for this request. The report digests: each report is the one whose digest was signed. The reports: now it is safe to read them. The first four rows are about the TPM and the boot log, the fifth is the key, and the rest are about the package.</desc>
+
+  <defs>
+    <filter id="soft" x="-10%" y="-30%" width="120%" height="170%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#2A2A35" flood-opacity="0.18"/>
+    </filter>
+    <pattern id="paper" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#2A2A35" fill-opacity="0.05"/>
+    </pattern>
+    <marker id="am" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0.5 L10,5 L0,9.5 Z" fill="#2A2A35"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="762" fill="#FBF7F1"/>
+  <rect x="0" y="0" width="720" height="762" fill="url(#paper)"/>
+
+  <!-- ===== Links ===== -->
+  <g filter="url(#soft)">
+    <rect x="24" y="24" width="250" height="46" rx="10" fill="#EAF6FB" stroke="#3E8FBF" stroke-width="2.5"/>
+    <rect x="24" y="104" width="250" height="46" rx="10" fill="#EAF6FB" stroke="#3E8FBF" stroke-width="2.5"/>
+    <rect x="24" y="184" width="250" height="46" rx="10" fill="#EAF6FB" stroke="#3E8FBF" stroke-width="2.5"/>
+    <rect x="24" y="264" width="250" height="46" rx="10" fill="#EAF6FB" stroke="#3E8FBF" stroke-width="2.5"/>
+    <rect x="24" y="344" width="250" height="46" rx="10" fill="#FFF6E0" stroke="#FFB020" stroke-width="2.5"/>
+    <rect x="24" y="424" width="250" height="46" rx="10" fill="#E8F6EC" stroke="#2E9E5B" stroke-width="2.5"/>
+    <rect x="24" y="504" width="250" height="46" rx="10" fill="#E8F6EC" stroke="#2E9E5B" stroke-width="2.5"/>
+    <rect x="24" y="584" width="250" height="46" rx="10" fill="#E8F6EC" stroke="#2E9E5B" stroke-width="2.5"/>
+    <rect x="24" y="664" width="250" height="46" rx="10" fill="#2E7D4F" stroke="#2E7D4F" stroke-width="2.5"/>
+  </g>
+
+  <g stroke="#2A2A35" stroke-width="2.5">
+    <line x1="149" y1="73" x2="149" y2="99" marker-end="url(#am)"/>
+    <line x1="149" y1="153" x2="149" y2="179" marker-end="url(#am)"/>
+    <line x1="149" y1="233" x2="149" y2="259" marker-end="url(#am)"/>
+    <line x1="149" y1="313" x2="149" y2="339" marker-end="url(#am)"/>
+    <line x1="149" y1="393" x2="149" y2="419" marker-end="url(#am)"/>
+    <line x1="149" y1="473" x2="149" y2="499" marker-end="url(#am)"/>
+    <line x1="149" y1="553" x2="149" y2="579" marker-end="url(#am)"/>
+    <line x1="149" y1="633" x2="149" y2="659" marker-end="url(#am)"/>
+  </g>
+
+  <g text-anchor="middle" font-size="15" font-weight="700">
+    <text x="149" y="52" fill="#2E5AA8">Manufacturer's certificate</text>
+    <text x="149" y="132" fill="#2E5AA8">Attestation key</text>
+    <text x="149" y="212" fill="#2E5AA8">Quote</text>
+    <text x="149" y="292" fill="#2E5AA8">Boot log</text>
+    <text x="149" y="372" fill="#8A6A10">Signing key, public half</text>
+    <text x="149" y="452" fill="#2E7D4F">Package signature</text>
+    <text x="149" y="532" fill="#2E7D4F">Nonce</text>
+    <text x="149" y="612" fill="#2E7D4F">Report digests</text>
+    <text x="149" y="692" fill="#FFFFFF">The reports</text>
+  </g>
+
+  <!-- ===== What each link proves ===== -->
+  <g font-size="15" fill="#2A2A35">
+    <text x="294" y="52">The endorsement key belongs to a genuine TPM.</text>
+    <text x="294" y="132">It is in the same TPM as that endorsement key.</text>
+    <text x="294" y="212">The PCR values and your nonce, signed with that key.</text>
+    <text x="294" y="292">Replaying it gives the PCR values in the quote.</text>
+    <text x="294" y="372">It's in the log, and the log shows a boot you trust.</text>
+    <text x="294" y="452">The Secure Kernel signed the header, nonce and digests.</text>
+    <text x="294" y="532">The package was made for this request.</text>
+    <text x="294" y="612">Each report is the one whose digest was signed.</text>
+    <text x="294" y="692" font-weight="700">Now it's safe to read them.</text>
+  </g>
+
+  <text x="360" y="742" text-anchor="middle" font-size="15" fill="#6B6B7B">Blue: the TPM and the boot log. Yellow: the key. Green: the package from Part 2.</text>
+</svg>

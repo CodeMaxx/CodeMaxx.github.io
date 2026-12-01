@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 580" width="720" height="580" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">From boot measurements to a quote, and how the server checks the boot log against it</title>
+  <desc id="d">On the machine, during boot, a PCR starts at zero and each measurement is extended into it in turn: the firmware, the boot loader, then the public half of the signing key. The result is the PCR value held in the TPM. Two things leave the machine. The boot log holds the data and its hash for each entry, and is not signed. The quote holds the PCR values and the server's nonce and is signed by the TPM. On the server, the data is checked against each entry's hash and the hashes are extended from zero in order, and the quote's signature and nonce are checked. If the replayed PCR values match the ones in the quote, the public key in the log is the one that was measured at boot.</desc>
+
+  <defs>
+    <filter id="soft" x="-10%" y="-30%" width="120%" height="170%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#2A2A35" flood-opacity="0.18"/>
+    </filter>
+    <pattern id="paper" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#2A2A35" fill-opacity="0.05"/>
+    </pattern>
+    <marker id="am" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0.5 L10,5 L0,9.5 Z" fill="#2A2A35"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="720" height="580" fill="#FBF7F1"/>
+  <rect x="0" y="0" width="720" height="580" fill="url(#paper)"/>
+
+  <!-- ===== On the machine, during boot ===== -->
+  <text x="360" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#2A2A35">On the machine, during boot</text>
+
+  <g filter="url(#soft)">
+    <rect x="24" y="56" width="112" height="58" rx="10" fill="#F4F6F8" stroke="#2A2A35" stroke-width="2.5"/>
+    <rect x="164" y="56" width="112" height="58" rx="10" fill="#FFFFFF" stroke="#2A2A35" stroke-width="2.5"/>
+    <rect x="304" y="56" width="112" height="58" rx="10" fill="#FFFFFF" stroke="#2A2A35" stroke-width="2.5"/>
+    <rect x="444" y="56" width="112" height="58" rx="10" fill="#FFF6E0" stroke="#FFB020" stroke-width="2.5"/>
+    <rect x="584" y="56" width="112" height="58" rx="10" fill="#EAF6FB" stroke="#3E8FBF" stroke-width="2.5"/>
+  </g>
+  <text x="80" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="#2A2A35">PCR</text>
+  <text x="80" y="101" text-anchor="middle" font-size="15" fill="#2A2A35">starts at 0</text>
+  <text x="220" y="91" text-anchor="middle" font-size="15" font-weight="700" fill="#2A2A35">firmware</text>
+  <text x="360" y="91" text-anchor="middle" font-size="15" font-weight="700" fill="#2A2A35">boot loader</text>
+  <text x="500" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="#8A6A10">signing key</text>
+  <text x="500" y="101" text-anchor="middle" font-size="15" fill="#8A6A10">public half</text>
+  <text x="640" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="#2E5AA8">PCR value</text>
+  <text x="640" y="101" text-anchor="middle" font-size="15" fill="#2E5AA8">in the TPM</text>
+
+  <g stroke="#2A2A35" stroke-width="2.5">
+    <line x1="138" y1="85" x2="158" y2="85" marker-end="url(#am)"/>
+    <line x1="278" y1="85" x2="298" y2="85" marker-end="url(#am)"/>
+    <line x1="418" y1="85" x2="438" y2="85" marker-end="url(#am)"/>
+    <line x1="558" y1="85" x2="578" y2="85" marker-end="url(#am)"/>
+  </g>
+
+  <text x="420" y="150" text-anchor="middle" font-size="15" fill="#6B6B7B">Each measurement is extended into the PCR:</text>
+  <text x="420" y="172" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="15" fill="#2A2A35">new value = hash(old value + measurement)</text>
+
+  <!-- ===== What leaves the machine ===== -->
+  <path d="M164,118 V127 H556 V118" fill="none" stroke="#2A2A35" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="186" y1="127" x2="186" y2="190" stroke="#2A2A35" stroke-width="2.5" marker-end="url(#am)"/>
+  <line x1="640" y1="118" x2="640" y2="190" stroke="#2A2A35" stroke-width="2.5" marker-end="url(#am)"/>
+
+  <g filter="url(#soft)">
+    <rect x="24" y="196" width="324" height="92" rx="12" fill="#FFFFFF" stroke="#2A2A35" stroke-width="2.5"/>
+    <rect x="372" y="196" width="324" height="92" rx="12" fill="#EAF6FB" stroke="#3E8FBF" stroke-width="2.5"/>
+  </g>
+  <text x="186" y="225" text-anchor="middle" font-size="17" font-weight="700" fill="#2A2A35">Boot log</text>
+  <text x="186" y="250" text-anchor="middle" font-size="15" fill="#2A2A35">Each entry: the data and its hash.</text>
+  <text x="186" y="271" text-anchor="middle" font-size="15" font-weight="700" fill="#C8402F">Not signed.</text>
+
+  <text x="534" y="225" text-anchor="middle" font-size="17" font-weight="700" fill="#2E5AA8">Quote</text>
+  <text x="534" y="250" text-anchor="middle" font-size="15" fill="#2A2A35">The PCR values and your nonce.</text>
+  <text x="534" y="271" text-anchor="middle" font-size="15" font-weight="700" fill="#2E7D4F">Signed by the TPM.</text>
+
+  <!-- ===== On your server ===== -->
+  <line x1="186" y1="290" x2="186" y2="346" stroke="#2A2A35" stroke-width="2.5" marker-end="url(#am)"/>
+  <line x1="534" y1="290" x2="534" y2="346" stroke="#2A2A35" stroke-width="2.5" marker-end="url(#am)"/>
+  <text x="360" y="324" text-anchor="middle" font-size="16" font-weight="700" fill="#2A2A35">On your server</text>
+
+  <g filter="url(#soft)">
+    <rect x="24" y="352" width="324" height="92" rx="12" fill="#FFFFFF" stroke="#2A2A35" stroke-width="2.5"/>
+    <rect x="372" y="352" width="324" height="92" rx="12" fill="#FFFFFF" stroke="#2A2A35" stroke-width="2.5"/>
+  </g>
+  <text x="186" y="381" text-anchor="middle" font-size="17" font-weight="700" fill="#2A2A35">Replay the log</text>
+  <text x="186" y="406" text-anchor="middle" font-size="15" fill="#2A2A35">Check the data against each entry's hash,</text>
+  <text x="186" y="427" text-anchor="middle" font-size="15" fill="#2A2A35">then extend the hashes from 0, in order.</text>
+
+  <text x="534" y="381" text-anchor="middle" font-size="17" font-weight="700" fill="#2A2A35">Check the quote</text>
+  <text x="534" y="406" text-anchor="middle" font-size="15" fill="#2A2A35">Verify the TPM's signature</text>
+  <text x="534" y="427" text-anchor="middle" font-size="15" fill="#2A2A35">and compare the nonce.</text>
+
+  <line x1="186" y1="446" x2="186" y2="474" stroke="#2A2A35" stroke-width="2.5" marker-end="url(#am)"/>
+  <line x1="534" y1="446" x2="534" y2="474" stroke="#2A2A35" stroke-width="2.5" marker-end="url(#am)"/>
+
+  <g filter="url(#soft)">
+    <rect x="96" y="480" width="528" height="78" rx="12" fill="#E8F6EC" stroke="#2E9E5B" stroke-width="2.5"/>
+  </g>
+  <text x="360" y="509" text-anchor="middle" font-size="17" font-weight="700" fill="#2E7D4F">Do the replayed PCR values match the quote?</text>
+  <text x="360" y="536" text-anchor="middle" font-size="15" fill="#2A2A35">Then the public key in the log is the one that was measured at boot.</text>
+</svg>
