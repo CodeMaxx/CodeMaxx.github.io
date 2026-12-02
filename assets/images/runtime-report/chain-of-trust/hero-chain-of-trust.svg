@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="th dh">
+<svg xmlns="http://www.w3.org/2000/svg" text-rendering="geometricPrecision" viewBox="0 0 1200 630" width="1200" height="630" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="th dh">
   <title id="th">Windows Runtime Attestation Report, PART 3: Whose key is it anyway?</title>
   <desc id="dh">Part 3 of the Windows Runtime Attestation Report series. The large question "Whose key is it anyway?" sits above the post title, "The chain of trust". Below, a chain of five steps runs from left to right: the TPM, the quote and the boot log in blue, the key in amber, and the package in green.</desc>
 

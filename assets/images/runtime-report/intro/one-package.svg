@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" text-rendering="geometricPrecision" viewBox="0 0 720 380" width="720" height="380" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">One signed package, several report types</title>
   <desc id="d">The runtime attestation package under one Secure Kernel signature. The top row holds the package header, a fresh challenge, which is the server's nonce, and the report digests, one hash per report. The bottom row holds the reports: the driver report, the hotpatch report and the code integrity report.</desc>
 

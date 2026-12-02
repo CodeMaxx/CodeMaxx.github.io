@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 490" width="720" height="490" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" text-rendering="geometricPrecision" viewBox="0 0 720 490" width="720" height="490" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">Send the signed part first, and a report only when its digest changed</title>
   <desc id="d">Three messages between your app and your server. First, the app sends only the signed part and the signature, 464 bytes in the example. The server verifies the signature, then compares each digest with the one it saved from the last check: the driver report's digest changed, and the hotpatch report's digest is the same as before. Second, the server asks for the driver report only. Third, the app sends the driver report, and the server hashes it and checks it against its digest header. The hotpatch report is not sent again.</desc>
 
