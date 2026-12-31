@@ -42,7 +42,7 @@ The sample is already set up with all of these. You need them only if you call `
 
 ### Runtime requirements
 
-- **Windows 11 25H2 or later**, with **VBS enabled**.
+- **Windows 11 25H2, OS build 26200.7705 or later**, with **VBS enabled**. That build is the January 29, 2026 update, [KB5074105](https://support.microsoft.com/help/5074105){: target="_blank" rel="noopener" }. Earlier 25H2 builds do not support the API.
 
 - The **driver report** also requires **HVCI**.
 
